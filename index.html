@@ -28,6 +28,8 @@
 @media(max-width:720px){.hero-grid,.feature-top,.evidence,.manifesto,.perspectives{grid-template-columns:1fr}.side-note{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}.section-head{align-items:start;flex-direction:column;gap:10px}.angle+.angle{border-left:0;border-top:1px solid var(--line)}.diagram{max-width:320px}.section-head .side{max-width:60ch}.languages{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:390px){.hero h1{font-size:clamp(3rem,13.7vw,4rem)}.nav{gap:12px}.angle .btn{width:100%}.languages a{padding:8px}.hero{padding-top:45px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.experiment{margin-top:clamp(34px,6vw,64px)}.research-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0}.research-grid>div{background:var(--bg);padding:clamp(12px,2.4vw,20px);min-width:0}.research-grid>div{display:flex;flex-direction:column}.research-grid dt{order:2;font:.69rem/1.5 var(--mono);color:var(--muted);margin:0;overflow-wrap:anywhere}.research-grid dd{order:1;margin:0 0 6px;font:750 clamp(1.3rem,3vw,2.1rem)/1.15 var(--mono);letter-spacing:-.05em;color:var(--fg)}.research-grid>div:first-child dd{color:var(--orange)}.research-caption{font:.7rem/1.6 var(--mono);color:var(--muted);margin-top:12px}.research-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.research-links .btn{min-width:0}.research-title{margin:0 0 15px}.research-title .eyebrow{margin-bottom:10px}
+@media(max-width:480px){.research-links{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -46,9 +48,9 @@
 <aside class="side-note" aria-label="Laboratory status"><p><span class="signal" aria-hidden="true"></span><b>LAB ONLINE</b></p><p>Editorial committee: one.</p><p>Corporate jargon: disabled.</p><p>Roadmap: curiosity.</p><figure class="mascot"><img src="assets/chibi.webp" width="96" height="129" alt="Bugnarok's original orange-eyed chibi, with headphones and a Celtic cloak."><figcaption class="speech">This seemed like a good idea at 3 AM.<small>CHIBI BUGNAROK / fictional aside</small></figcaption></figure></aside>
 </div>
 </section>
-<div class="strip"><span><strong>01</strong> Investigation</span><span>02 editorial perspectives</span><span>06 languages</span><span>29 sources</span><span>0 content treadmill</span></div>
+<div class="strip"><span><strong>02</strong> Investigations</span><span>001 / 06 report languages</span><span>002 / 66 test executions</span><span>0 content treadmill</span></div>
 <section id="experiments" class="section" aria-labelledby="experiments-title">
-<div class="section-head"><div><p class="eyebrow">The experiment log / 001</p><h2 id="experiments-title">First contact.</h2></div><p class="side">The Internet was supposed to be global. Apparently, it has paperwork now.</p></div>
+<div class="section-head"><div><p class="eyebrow">The experiment log / 001–002</p><h2 id="experiments-title">Curiosity in progress.</h2></div><p class="side">Different subjects. Same obsession: follow the evidence.</p></div>
 <div class="feature">
 <div class="feature-top">
 <div><p class="eyebrow">001 / Internet Border Office</p><h2>One Internet.<br><span class="accent">Different borders.</span></h2><p class="description">Two perspectives on sports broadcasting rights, DNS and digital freedom in Europe. The original investigation stays exactly where it was. This is simply another door into the evidence, with a little less institutional seriousness.</p></div>
@@ -92,6 +94,22 @@
 <div><h3>The evidence. In six languages.</h3><p>12 chapters, 29 documented references, figures, timelines and practical avenues for citizen action. Original documentary edition: 10 December 2026.</p></div>
 <nav class="languages" aria-label="Choose the original report language"><a href="https://bugnarokdev.github.io/internet-a-quel-prix/en/" hreflang="en"><span lang="en">English</span><code>EN ↗</code></a><a href="https://bugnarokdev.github.io/internet-a-quel-prix/" hreflang="fr"><span lang="fr">Français</span><code>FR ↗</code></a><a href="https://bugnarokdev.github.io/internet-a-quel-prix/nl/" hreflang="nl"><span lang="nl">Nederlands</span><code>NL ↗</code></a><a href="https://bugnarokdev.github.io/internet-a-quel-prix/de/" hreflang="de"><span lang="de">Deutsch</span><code>DE ↗</code></a><a href="https://bugnarokdev.github.io/internet-a-quel-prix/it/" hreflang="it"><span lang="it">Italiano</span><code>IT ↗</code></a><a href="https://bugnarokdev.github.io/internet-a-quel-prix/es/" hreflang="es"><span lang="es">Español</span><code>ES ↗</code></a></nav>
 </div>
+<p class="labnote"><b>001 / Open investigation:</b> The next chapter is up to Europe. Europe, please don't take that as a challenge.</p>
+<article id="experiment-002" class="experiment" aria-labelledby="inside-zed-title">
+<div class="research-title"><p class="eyebrow">The experiment log / 002</p></div>
+<div class="feature">
+<div class="feature-top">
+<div><p class="eyebrow">002 / Inside Zed / Independent Rust engineering</p><h2 id="inside-zed-title">Inside Zed<span class="accent">.</span></h2><p class="subtitle">The evolution of a modern Rust editor.</p><p class="description">Two pinned revisions. One experimental protocol. An independent look at Zed's text engine, data structures, concurrency and scheduler, with a source comparison and paired measurements. The second edition compares the original November revision with Zed v1.32.0.</p><div class="actions"><a class="btn primary" href="https://bugnarokdev.github.io/inside-zed/measurements.html#second-edition">Explore the second edition <span aria-hidden="true">↗</span></a><a class="btn" href="https://bugnarokdev.github.io/inside-zed/">Read the full study <span aria-hidden="true">↗</span></a></div></div>
+<div><dl class="research-grid" aria-label="Published research evidence"><div><dt>Successful test executions</dt><dd>66/66</dd></div><div><dt>Individual timings</dt><dd>198 800</dd></div><div><dt>Workload configurations</dt><dd>11</dd></div><div><dt>Research editions</dt><dd>EN / FR</dd></div></dl><p class="research-caption">33 scenarios per revision · 8 alternating pairs · 16 measured processes · 12 December 2026</p></div>
+</div>
+<div class="perspectives">
+<div class="angle"><p class="eyebrow">01 / Source first</p><h3>Read the engine.</h3><p class="description">Rope, Clock and Scheduler have identical tracked subtrees at both revisions. SumTree, Text and GPUI changed. Follow the code, the adversarial tests and the evidence trail.</p><a class="btn" href="https://github.com/bugnarokdev/inside-zed">Browse the research repository <span aria-hidden="true">↗</span></a></div>
+<div class="angle"><p class="eyebrow">02 / Measure, don't guess</p><h3>Same engine. New evidence.</h3><p class="description">Ten of eleven tested configurations show absolute median paired latency differences below 2%. The remaining difference is noisy. These headless workloads do not establish equivalence or a general speedup, and do not measure GPUI graphics.</p><a class="btn" href="https://github.com/bugnarokdev/inside-zed/actions/runs/48940374780">Inspect the raw measurement run <span aria-hidden="true">↗</span></a></div>
+</div>
+</div>
+<div class="evidence"><div><h3>Research, not marketing.</h3><p>Both editions remain independently accessible. Read the reports and reproduce the results from the source code. Inside Zed is not affiliated with Zed Industries.</p></div><nav class="research-links" aria-label="Inside Zed research reports"><a class="btn" href="https://github.com/bugnarokdev/inside-zed/blob/main/research/second-edition-benchmarks.md" hreflang="en">English report <span aria-hidden="true">EN ↗</span></a><a class="btn" href="https://github.com/bugnarokdev/inside-zed/blob/main/research/second-edition-benchmarks.fr.md" hreflang="fr"><span lang="fr">Rapport français</span> <span aria-hidden="true">FR ↗</span></a></nav></div>
+<p class="labnote"><b>Research status:</b> text-engine evidence verified. Graphical GPUI investigation remains open.</p>
+</article>
 <p class="labnote"><b>Next experiment:</b> unscheduled. Reality is usually good at supplying material.</p>
 </section>
 <section id="manifesto" class="section manifesto" aria-labelledby="manifesto-title">
@@ -99,11 +117,11 @@
 <div><p><strong>Follow the evidence.</strong> Facts are dated and sourced. Jokes are labelled. You should never have to guess which is which.</p><p><strong>Build for curiosity.</strong> No artificial publication schedule. No pretending every thought needs a startup.</p><p><strong>Leave the doors open.</strong> No registration, analytics, tracking scripts or forced interactions. The original research remains independently accessible.</p></div>
 </section>
 <section class="closing" aria-labelledby="closing-title">
-<p class="eyebrow">Experiment 001 / The investigation is not closed.</p>
-<h2 id="closing-title">The next chapter is up to Europe.</h2>
-<p>Two angles, one dossier. No manufactured sequels. Unless there is another reason to investigate, the evidence is here for everyone to explore.</p>
-<p class="joke">Europe, please don't take that as a challenge.</p>
-<div class="actions"><a class="btn" href="https://twitter.com/intent/tweet?text=EXPLORE.%20Serious%20research.%20Unserious%20interfaces.%0AAn%20independent%20playground%20for%20the%20curious.%0AMade%20in%20Bugnarok.%20%40BugNaR0k&amp;url=https%3A%2F%2Fbugnarokdev.github.io%2Fexplore%2F" target="_blank" rel="noopener noreferrer">Share EXPLORE on X ↗</a><a class="btn" href="https://bugnarokdev.github.io/internet-a-quel-prix/en/">Read the evidence ↗</a></div>
+<p class="eyebrow">Independent lab / No manufactured sequels.</p>
+<h2 id="closing-title">The next question is out there.</h2>
+<p>Two investigations, two very different worlds. The evidence stays accessible, the research stays independent, and curiosity decides what happens next.</p>
+<p class="joke">Apparently, reading source code counts as a hobby.</p>
+<div class="actions"><a class="btn" href="https://twitter.com/intent/tweet?text=EXPLORE.%20Serious%20research.%20Unserious%20interfaces.%0AAn%20independent%20playground%20for%20the%20curious.%0AMade%20in%20Bugnarok.%20%40BugNaR0k&amp;url=https%3A%2F%2Fbugnarokdev.github.io%2Fexplore%2F" target="_blank" rel="noopener noreferrer">Share EXPLORE on X ↗</a><a class="btn" href="#experiments">Explore the investigations ↗</a></div>
 </section>
 </main>
 <footer class="footer"><div><b>MADE IN BUGNAROK.</b><br>© 2026 <a href="https://x.com/BugNaR0k">@BugNaR0k</a> / <a href="https://github.com/bugnarokdev/explore">Source code ↗</a></div><details><summary>Completely unnecessary legal department</summary><p>We asked the legal department. Then we remembered there isn't one. Satire is satire. The facts are in the linked dossier. Hosting and external destinations have their own policies.</p></details></footer>
