@@ -69,4 +69,17 @@ test("a new Markdown signal is indexed automatically", () => {
   for (const path of ["feed.xml","sitemap.xml","topics/rust/index.html"])
     assert.ok(result[path].includes("signals/002-test-signal/"), path);
   assert.ok(!result["topics/gpui/index.html"].includes("signals/002-test-signal/"));
+  assert.ok(result["search/index.html"].includes("Test signal."));
+  assert.ok(result["exports/sig-002.md"].includes("A synthetic test fixture."));
+  const graph = JSON.parse(result["network/graph.json"]);
+  assert.ok(graph.nodes.some(n => n.id === "SIG-002"));
+  assert.ok(graph.edges.some(e => e.a === "SIG-002" && e.b === "topic:rust"));
+  assert.equal(graph.nodes.filter(n => n.kind === "source").length, 20);
+  assert.ok(result["sources/index.html"].includes("SIG-002 / Test signal."));
+});
+
+test("reject source metadata that is not backed by a dossier link", () => {
+  assert.throws(() => editorialBuild(changed(c => c.publications.find(p => p.id === "INV-001").sources.push({
+    url:"https://example.org/unlinked",title:"Unlinked",type:"Research edition",note:"Fixture"
+  }))), /Unlinked dossier source/);
 });
