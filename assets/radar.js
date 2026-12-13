@@ -34,7 +34,7 @@
     catch { return; }
     if (!location.hash || target?.id === 'the-radar') { select(0); return; }
     const index = panels.findIndex(panel => panel === target || (target && panel.contains(target)));
-    if (index < 0) return; // Preserve original investigation and manifesto anchors.
+    if (index < 0) return; // Leave non-Radar anchors (including the manifesto) to the browser.
     const wasHidden = panels[index].hidden || !!target.closest('[hidden]');
     if (target.closest('[data-category]')?.hidden) filter(panels[index], 'all');
     select(index);

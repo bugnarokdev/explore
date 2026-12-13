@@ -1,7 +1,7 @@
 /* THE RADAR / progressive enhancement, no runtime dependencies. */
 /* Native anchor navigation must not depend on an animated scroll completing. */
 html:not(.radar-enhanced){scroll-behavior:auto}
-.radar{padding-bottom:0}
+.radar{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,48px) clamp(28px,5vw,56px)}
 .radar-console{border:1px solid var(--line);background:var(--paper)}
 .radar-console [hidden]{display:none!important}
 .radar-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}

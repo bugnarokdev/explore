@@ -19,6 +19,8 @@ try:
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             assert page.goto(url).ok
+            assert page.locator("main > section").count() == 3
+            assert page.locator("main .feature, main .evidence, main .closing, main .strip").count() == 0
             desk = page.locator("[data-radar]")
             expect(desk.get_by_role("tab", name="01 / On the radar 01 signal")).to_have_attribute("aria-selected", "true")
             expect(page.locator("#signal-001")).to_be_visible()
@@ -62,8 +64,40 @@ try:
             expect(page.locator("#source-7")).to_be_visible()
             page.get_by_role("link", name="← Back to THE RADAR.").click()
             expect(page.locator("#signal-001")).to_be_visible()
-            assert page.locator("#experiment-001 a[href]").count() >= 2
+            # Old URLs open the correct tab, even if a filter hides the entry.
+            page.goto(url + "#experiments")
+            expect(page.locator("#investigations")).to_be_visible()
+            page.locator("#investigations [data-filter=internet]").click()
+            page.goto(url + "#experiment-002")
             expect(page.locator("#experiment-002")).to_be_visible()
+            expect(page.locator("#investigations [data-filter=all]")).to_have_attribute("aria-pressed", "true")
+            page.goto(url + "#inside-zed-title")
+            expect(page.locator("#experiment-002")).to_be_visible()
+            page.locator("#experiment-002 a.btn").click()
+            expect(page).to_have_url(url + "investigations/002-inside-zed/")
+            expect(page.get_by_role("heading", level=1)).to_contain_text("Inside Zed")
+            expect(page.locator(".research-grid")).to_contain_text("66/66")
+            expect(page.locator("#research-boundary")).to_contain_text("Graphical GPUI investigation remains open")
+            assert page.locator(".evidence a").count() == 2
+            assert page.locator("main").evaluate("(el) => el.scrollWidth <= el.clientWidth + 2"), f"Dossier 002 overflow at {width}px"
+            page.get_by_role("link", name="← Back to investigations").click()
+            expect(page).to_have_url(url + "#investigations")
+            expect(page.locator("#experiment-001")).to_be_visible()
+            page.locator("#experiment-001 a.btn").click()
+            expect(page).to_have_url(url + "investigations/001-internet-border-office/")
+            expect(page.get_by_role("heading", level=1)).to_contain_text("Different borders.")
+            expect(page.locator(".diagram")).to_be_visible()
+            assert page.locator(".languages a").count() == 6
+            assert page.locator("main").evaluate("(el) => el.scrollWidth <= el.clientWidth + 2"), f"Dossier 001 overflow at {width}px"
+            page.get_by_role("link", name="← Back to investigations").click()
+            expect(page).to_have_url(url + "#investigations")
+            page.goto(url + "#signal-001")
+            page.locator("#signal-001 a.btn").filter(has_text="Related investigation").click()
+            expect(page).to_have_url(url + "investigations/002-inside-zed/")
+            page.get_by_role("link", name="Related signal / SIG-001 — Discord Phoenix ↗").click()
+            expect(page).to_have_url(url + "signals/001-discord-phoenix/")
+            page.get_by_role("link", name="Explore the related dossier ↗").click()
+            expect(page).to_have_url(url + "investigations/002-inside-zed/")
             assert not errors, errors
             print(f"Enhanced navigation passed at {width}px", flush=True)
             page.close()
@@ -86,7 +120,21 @@ try:
         expect(page).to_have_url(url + "#signal-001")
         expect(page.locator("#signal-001")).to_be_visible()
         expect(page.locator("#archive")).to_be_visible()
-        print("No-JavaScript navigation passed", flush=True)
+        page.locator("#tab-investigations").click()
+        expect(page).to_have_url(url + "#investigations")
+        page.locator("#experiment-001 a.btn").click()
+        expect(page).to_have_url(url + "investigations/001-internet-border-office/")
+        expect(page.get_by_role("heading", level=1)).to_contain_text("Different borders.")
+        assert page.locator(".languages a").count() == 6
+        page.get_by_role("link", name="← Back to investigations").click()
+        page.locator("#experiment-002 a.btn").click()
+        expect(page).to_have_url(url + "investigations/002-inside-zed/")
+        expect(page.get_by_role("heading", level=1)).to_contain_text("Inside Zed")
+        expect(page.locator("#research-boundary")).to_be_visible()
+        page.get_by_role("link", name="← Back to investigations").click()
+        page.goto(url + "#experiment-001")
+        expect(page.locator("#experiment-001")).to_be_visible()
+        print("No-JavaScript navigation and standalone dossiers passed", flush=True)
         browser.close()
     print("Radar: 3 viewport runs + no-JavaScript fallback passed.")
 finally:
