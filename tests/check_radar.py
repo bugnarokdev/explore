@@ -19,6 +19,13 @@ try:
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             assert page.goto(url).ok
+            header = page.get_by_role("navigation", name="Main navigation")
+            expect(header.get_by_role("link", name="Topics", exact=True)).to_be_visible()
+            assert header.evaluate("(el) => el.scrollWidth <= el.clientWidth + 2"), f"Header overflow at {width}px"
+            header.get_by_role("link", name="Topics", exact=True).click()
+            expect(page).to_have_url(url + "topics/")
+            expect(page.get_by_role("heading", level=1)).to_contain_text("Topics")
+            page.goto(url)
             assert page.locator("main > section").count() == 3
             assert page.locator("main .feature, main .evidence, main .closing, main .strip").count() == 0
             desk = page.locator("[data-radar]")

@@ -29,10 +29,18 @@ class Document(HTMLParser):
         self.canonicals = []
         self.feeds = []
         self.h1 = 0
+        self.main_nav_count = 0
+        self.in_main_nav = False
+        self.main_nav_links = []
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "nav" and a.get("aria-label") == "Main navigation":
+            self.main_nav_count += 1
+            self.in_main_nav = True
+        if tag == "a" and self.in_main_nav:
+            self.main_nav_links.append(a.get("href"))
         if "id" in a:
             self.ids.append(a["id"])
         if tag == "h1":
@@ -50,6 +58,10 @@ class Document(HTMLParser):
             self.canonicals.append(a.get("href"))
         if tag == "link" and a.get("type") == "application/rss+xml":
             self.feeds.append(a.get("href"))
+
+    def handle_endtag(self, tag):
+        if tag == "nav" and self.in_main_nav:
+            self.in_main_nav = False
 
 
 def html_url(path):
@@ -117,6 +129,14 @@ class EditorialChecks(unittest.TestCase):
                 self.assertTrue(target.is_relative_to(ROOT) and target.is_file(), (path, link))
                 if parts.fragment:
                     self.assertIn(unquote(parts.fragment), self.docs[relative].ids, (path, link))
+
+    def test_consistent_main_navigation(self):
+        expected = [BASE + "#radar", BASE + "#investigations",
+                    BASE + "topics/", BASE + "#manifesto", "https://x.com/BugNaR0k"]
+        for path, doc in self.docs.items():
+            self.assertEqual(doc.main_nav_count, 1, path)
+            self.assertEqual([urljoin(html_url(path), link)
+                              for link in doc.main_nav_links], expected, path)
 
     def test_feed_and_sitemap(self):
         feed = ET.parse(ROOT / "feed.xml").getroot()
