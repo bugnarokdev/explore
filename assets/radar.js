@@ -74,6 +74,7 @@
       });
     }
   });
+  document.documentElement.classList.add('radar-enhanced');
   select(0);
   syncHash(true);
   window.addEventListener('hashchange', () => syncHash(true));

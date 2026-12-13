@@ -65,16 +65,28 @@ try:
             assert page.locator("#experiment-001 a[href]").count() >= 2
             expect(page.locator("#experiment-002")).to_be_visible()
             assert not errors, errors
+            print(f"Enhanced navigation passed at {width}px", flush=True)
             page.close()
-        page = browser.new_page(java_script_enabled=False)
+        page = browser.new_page(java_script_enabled=False, viewport={"width": 1280, "height": 900})
         assert page.goto(url).ok
         for anchor in ("radar", "investigations", "lab-notes", "archive", "signal-001", "experiment-001", "experiment-002"):
             expect(page.locator("#" + anchor)).to_be_visible()
         expect(page.locator("#radar [data-filters]")).to_be_hidden()
-        page.locator("a[href='#archive']").first.click()
+        expect(page.locator("html")).to_have_css("scroll-behavior", "auto")
+        page.locator("#tab-archive").click()
+        expect(page).to_have_url(url + "#archive")
+        page.locator("#tab-radar").click()
+        expect(page).to_have_url(url + "#radar")
+        # Also exercise a direct click after jumping to the distant archive.
+        page.locator("#tab-archive").click()
         expect(page).to_have_url(url + "#archive")
         page.locator("#signal-001 a[href='signals/001-discord-phoenix/']").click()
         expect(page.get_by_role("heading", level=1)).to_contain_text("Discord is rewriting the desktop")
+        page.get_by_role("link", name="← Back to THE RADAR.").click()
+        expect(page).to_have_url(url + "#signal-001")
+        expect(page.locator("#signal-001")).to_be_visible()
+        expect(page.locator("#archive")).to_be_visible()
+        print("No-JavaScript navigation passed", flush=True)
         browser.close()
     print("Radar: 3 viewport runs + no-JavaScript fallback passed.")
 finally:

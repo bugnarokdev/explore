@@ -1,4 +1,6 @@
 /* THE RADAR / progressive enhancement, no runtime dependencies. */
+/* Native anchor navigation must not depend on an animated scroll completing. */
+html:not(.radar-enhanced){scroll-behavior:auto}
 .radar{padding-bottom:0}
 .radar-console{border:1px solid var(--line);background:var(--paper)}
 .radar-console [hidden]{display:none!important}
