@@ -101,7 +101,7 @@ try:
             page.goto(url + "#signal-001")
             page.locator("#signal-001 a.btn").filter(has_text="Related investigation").click()
             expect(page).to_have_url(url + "investigations/002-inside-zed/")
-            page.get_by_role("link", name="Related signal / SIG-001 — Discord Phoenix ↗").click()
+            page.get_by_role("link", name="Related signal / SIG-001 / Discord Phoenix ↗").click()
             expect(page).to_have_url(url + "signals/001-discord-phoenix/")
             page.get_by_role("link", name="Explore the related dossier ↗").click()
             expect(page).to_have_url(url + "investigations/002-inside-zed/")
@@ -130,8 +130,54 @@ try:
               }
               return true;
             }""", url)
+            # Local search, source provenance and interactive graph.
+            page.goto(url + "search/")
+            expect(page.locator("#search-controls")).to_be_visible()
+            expect(page.locator("#search-status")).to_contain_text("34 of 34")
+            page.locator("#search-kind").select_option("publication")
+            page.locator("#search-query").fill("gpui")
+            expect(page.locator("#search-status")).to_contain_text("2 of 34")
+            expect(page.locator(".search-record:visible")).to_have_count(2)
+            page.locator("#search-query").fill("not-a-real-explore-term")
+            expect(page.locator("#search-empty")).to_be_visible()
+            page.locator("#search-query").fill("dns")
+            expect(page.locator(".search-record:visible")).to_have_count(1)
+            page.locator(".search-record:visible h2 a").click()
+            expect(page).to_have_url(url + "investigations/001-internet-border-office/")
+            expect(page.locator(".publication-tools a[download]")).to_be_visible()
+            with page.expect_download() as downloaded:
+                page.locator(".publication-tools a[download]").click()
+            assert downloaded.value.suggested_filename == "inv-001.md"
+            assert downloaded.value.path().read_text(encoding="utf-8").startswith("# Internet Border Office.")
+            page.get_by_role("navigation", name="Chronological publication navigation").get_by_role("link").click()
+            expect(page).to_have_url(url + "investigations/002-inside-zed/")
+            page.goto(url + "sources/")
+            expect(page.locator(".knowledge-source")).to_have_count(20)
+            page.goto(url + "network/")
+            expect(page.locator("#network-controls")).to_be_visible()
+            page.locator("#network-focus").select_option("topic:gpui")
+            expect(page.locator("#network-status")).to_contain_text("2 direct connections")
+            expect(page.locator(".network-node[role=button]")).to_have_count(2)
+            node = page.locator('.network-node[data-node-id="SIG-001"]')
+            node.focus()
+            page.keyboard.press("Enter")
+            expect(page.locator("#network-focus")).to_have_value("SIG-001")
+            expect(page.locator("#network-status")).to_contain_text("14 direct connections")
+            expect(page.locator("#network-focus")).to_be_focused()
+            page.locator('.network-node[data-node-id="topic:gpui"]').click()
+            expect(page.locator("#network-focus")).to_have_value("topic:gpui")
+            assert page.locator("main").evaluate("(el) => el.scrollWidth <= el.clientWidth + 2"), f"Network overflow at {width}px"
+            # Emulate the custom Pages 404 at a nested missing path.
+            missing = url + "missing/nested/page/"
+            page.route(missing, lambda route: route.fulfill(status=404, content_type="text/html; charset=utf-8",
+                       body=(ROOT / "404.html").read_text(encoding="utf-8")))
+            assert page.goto(missing).status == 404
+            expect(page.get_by_role("heading", level=1)).to_contain_text("Lost in the lab")
+            assert page.locator(".error-layout img").evaluate("(el) => el.complete && el.naturalWidth > 0")
+            page.get_by_role("navigation", name="Recovery links").get_by_role("link", name="Search").click()
+            expect(page).to_have_url(url + "search/")
             assert not errors, errors
-            print(f"Enhanced navigation and editorial topics passed at {width}px", flush=True)
+            print(f"Enhanced navigation and knowledge tools passed at {width}px", flush=True)
             page.close()
         page = browser.new_page(java_script_enabled=False, viewport={"width": 1280, "height": 900})
         assert page.goto(url).ok
@@ -175,7 +221,17 @@ try:
         page.locator(".editorial-toc a[href='#revisions']").click()
         expect(page).to_have_url(url + "signals/001-discord-phoenix/#revisions")
         expect(page.locator("#revisions")).to_contain_text("v1.0")
-        print("No-JavaScript navigation, dossiers and editorial topics passed", flush=True)
+        page.goto(url + "search/")
+        expect(page.locator("#search-controls")).to_be_hidden()
+        expect(page.locator(".search-record:visible")).to_have_count(34)
+        page.goto(url + "network/")
+        expect(page.locator("#network-controls")).to_be_hidden()
+        expect(page.locator(".network-record")).to_have_count(3)
+        page.locator(".network-record").first.locator("summary").click()
+        expect(page.locator(".network-record").first.locator("ul")).to_be_visible()
+        page.goto(url + "sources/")
+        expect(page.locator(".knowledge-source")).to_have_count(20)
+        print("No-JavaScript navigation, dossiers and knowledge tools passed", flush=True)
         browser.close()
     print("Radar: 3 viewport runs + no-JavaScript fallback passed.")
 finally:

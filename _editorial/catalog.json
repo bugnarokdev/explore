@@ -84,38 +84,45 @@
       "sources": [
         {
           "url": "https://www.youtube.com/watch?v=y1PDr15raAA",
-          "title": "Discord — Rebuilding Discord in Rust / Project Phoenix",
-          "note": "Official announcement video · 7 November 2026."
+          "title": "Discord: Rebuilding Discord in Rust / Project Phoenix",
+          "note": "Official announcement video · 7 November 2026.",
+          "type": "Official announcement"
         },
         {
           "url": "https://zed.dev/blog/gpui-own-repository",
-          "title": "Zed — GPUI Has Its Own Repository",
-          "note": "Primary maintainer announcement · 9 December 2026."
+          "title": "Zed: GPUI Has Its Own Repository",
+          "note": "Primary maintainer announcement · 9 December 2026.",
+          "type": "Maintainer announcement"
         },
         {
           "url": "https://support.discord.com/hc/en-us/articles/45653406599575-How-to-Try-Discord-Phoenix-with-Nitro-Early-Access",
-          "title": "Discord Support — How to Try Discord Phoenix with Nitro Early Access",
-          "note": "Primary rollout documentation · updated 10 December 2026; checked 13 December 2026."
+          "title": "Discord Support: How to Try Discord Phoenix with Nitro Early Access",
+          "note": "Primary rollout documentation · updated 10 December 2026; checked 13 December 2026.",
+          "type": "Rollout documentation"
         },
         {
           "url": "https://www.youtube.com/watch?v=MFZjSrTWq9g",
-          "title": "Discord — We rewrote Discord in Rust / Nitro Early Access",
-          "note": "Official rollout video · 10 December 2026."
+          "title": "Discord: We rewrote Discord in Rust / Nitro Early Access",
+          "note": "Official rollout video · 10 December 2026.",
+          "type": "Official announcement"
         },
         {
           "url": "https://gpui.rs/",
-          "title": "GPUI — official framework website",
-          "note": "Project documentation · checked 13 December 2026."
+          "title": "GPUI: official framework website",
+          "note": "Project documentation · checked 13 December 2026.",
+          "type": "Project documentation"
         },
         {
           "url": "https://www.invenglobal.com/articles/28182/discord-cto-confirms-the-desktop-and-mobile-apps-are-being-rebuilt-in-rust",
-          "title": "Inven Global — Discord CTO confirms the desktop and mobile apps are being rebuilt in Rust",
-          "note": "Secondary reporting of the CTO's architecture statements · 4 November 2026. The linked original X post was not independently accessible during verification."
+          "title": "Inven Global: Discord CTO confirms the desktop and mobile apps are being rebuilt in Rust",
+          "note": "Secondary reporting of the CTO's architecture statements · 4 November 2026. The linked original X post was not independently accessible during verification.",
+          "type": "Attributed reporting"
         },
         {
           "url": "https://www.reddit.com/r/discordapp/comments/1yhsdtf/discord_phoenix_is_out_for_nitro_early_access/",
-          "title": "Discord staff reply — Linux rollout clarification",
-          "note": "10 December 2026 · staff reply attributed to GM_Aesop; conflicts with the retrieved support article. Linux availability not independently tested."
+          "title": "Discord staff reply: Linux rollout clarification",
+          "note": "10 December 2026 · staff reply attributed to GM_Aesop; conflicts with the retrieved support article. Linux availability not independently tested.",
+          "type": "Attributed staff reply"
         }
       ],
       "disclaimer": "Independent signal. No affiliation with Discord or Zed.",
@@ -185,7 +192,51 @@
         ],
         "subtitle": "DNS / DIGITAL RIGHTS / EUROPE",
         "motif": "border"
-      }
+      },
+      "sources": [
+        {
+          "url": "https://bugnarokdev.github.io/internet-a-quel-prix/",
+          "title": "Internet Border Office: French documentary edition",
+          "type": "Research edition",
+          "note": "Original linked documentary edition (FR); 10 December 2026. Individual references are in the report itself."
+        },
+        {
+          "url": "https://bugnarokdev.github.io/internet-a-quel-prix/en/",
+          "title": "Internet Border Office: English documentary edition",
+          "type": "Research edition",
+          "note": "Original linked documentary edition (EN); 10 December 2026. Individual references are in the report itself."
+        },
+        {
+          "url": "https://bugnarokdev.github.io/internet-a-quel-prix/nl/",
+          "title": "Internet Border Office: Dutch documentary edition",
+          "type": "Research edition",
+          "note": "Original linked documentary edition (NL); 10 December 2026. Individual references are in the report itself."
+        },
+        {
+          "url": "https://bugnarokdev.github.io/internet-a-quel-prix/de/",
+          "title": "Internet Border Office: German documentary edition",
+          "type": "Research edition",
+          "note": "Original linked documentary edition (DE); 10 December 2026. Individual references are in the report itself."
+        },
+        {
+          "url": "https://bugnarokdev.github.io/internet-a-quel-prix/it/",
+          "title": "Internet Border Office: Italian documentary edition",
+          "type": "Research edition",
+          "note": "Original linked documentary edition (IT); 10 December 2026. Individual references are in the report itself."
+        },
+        {
+          "url": "https://bugnarokdev.github.io/internet-a-quel-prix/es/",
+          "title": "Internet Border Office: Spanish documentary edition",
+          "type": "Research edition",
+          "note": "Original linked documentary edition (ES); 10 December 2026. Individual references are in the report itself."
+        },
+        {
+          "url": "https://x.com/BugNaR0k/status/2131104683880014244",
+          "title": "Internet à quel prix ?",
+          "type": "Original article",
+          "note": "Original French article on X, as linked in dossier 001."
+        }
+      ]
     },
     {
       "id": "INV-002",
@@ -227,7 +278,45 @@
         ],
         "subtitle": "RUST / SOURCE FIRST / MEASUREMENTS",
         "motif": "engine"
-      }
+      },
+      "sources": [
+        {
+          "url": "https://bugnarokdev.github.io/inside-zed/measurements.html#second-edition",
+          "title": "Inside Zed: second edition",
+          "type": "Research edition",
+          "note": "Paired text-engine research; second edition dated 12 December 2026."
+        },
+        {
+          "url": "https://bugnarokdev.github.io/inside-zed/",
+          "title": "Inside Zed: full study",
+          "type": "Research edition",
+          "note": "Independent study and research entry point."
+        },
+        {
+          "url": "https://github.com/bugnarokdev/inside-zed",
+          "title": "Inside Zed: research repository",
+          "type": "Research repository",
+          "note": "Source code and reproduction protocol."
+        },
+        {
+          "url": "https://github.com/bugnarokdev/inside-zed/actions/runs/48940374780",
+          "title": "Inside Zed: raw measurement run",
+          "type": "Raw measurement run",
+          "note": "Raw results linked by dossier 002; graphical GPUI performance is outside the measured scope."
+        },
+        {
+          "url": "https://github.com/bugnarokdev/inside-zed/blob/main/research/second-edition-benchmarks.md",
+          "title": "Inside Zed: English report",
+          "type": "Research report",
+          "note": "Second-edition English report."
+        },
+        {
+          "url": "https://github.com/bugnarokdev/inside-zed/blob/main/research/second-edition-benchmarks.fr.md",
+          "title": "Inside Zed: French report",
+          "type": "Research report",
+          "note": "Second-edition French report."
+        }
+      ]
     }
   ]
 }

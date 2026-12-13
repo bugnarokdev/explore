@@ -2,9 +2,9 @@ Two developments in the same week deserve a closer look: Discord is beginning to
 
 ## What actually happened.
 
-- **2026-11-07** — Discord's official Project Phoenix video describes a Rust rewrite that will remove Electron and React Native from the respective desktop and mobile stacks. [1](#source-1)
-- **2026-12-09** — Zed announces a separate GPUI repository, Apache-2.0 licensing, dedicated documentation and a new crates.io release. [2](#source-2)
-- **2026-12-10** — Discord announces the Nitro early-access rollout and publishes instructions for switching to Phoenix. [3](#source-3) [4](#source-4)
+- **2026-11-07** - Discord's official Project Phoenix video describes a Rust rewrite that will remove Electron and React Native from the respective desktop and mobile stacks. [1](#source-1)
+- **2026-12-09** - Zed announces a separate GPUI repository, Apache-2.0 licensing, dedicated documentation and a new crates.io release. [2](#source-2)
+- **2026-12-10** - Discord announces the Nitro early-access rollout and publishes instructions for switching to Phoenix. [3](#source-3) [4](#source-4)
 
 Discord's support documentation lists Windows, macOS, iOS and Android for Nitro early access, excluding Nitro Basic and the browser client. Linux availability is less clear: the retrieved support article excludes Linux, while a Discord staff reply says Linux shipped at the last minute and that the FAQ was updated. We have not independently tested Linux availability. The rollout is progressive, the old client remains selectable, and a free general release is intended once the new client is ready; no date has been announced. [3](#source-3) [7](#source-7)
 

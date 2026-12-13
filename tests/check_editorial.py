@@ -113,7 +113,11 @@ class EditorialChecks(unittest.TestCase):
             current = html_url(path)
             self.assertEqual(doc.h1, 1, path)
             self.assertEqual(len(doc.ids), len(set(doc.ids)), path)
-            self.assertEqual(doc.canonicals, [current], path)
+            if path == "404.html":
+                self.assertEqual(doc.canonicals, [])
+                self.assertIn("noindex, follow", doc.meta.get("robots", []))
+            else:
+                self.assertEqual(doc.canonicals, [current], path)
             self.assertEqual([urljoin(current, link) for link in doc.feeds], [BASE + "feed.xml"], path)
             for link in doc.links:
                 if link.startswith(("data:", "mailto:")):
@@ -132,7 +136,7 @@ class EditorialChecks(unittest.TestCase):
 
     def test_consistent_main_navigation(self):
         expected = [BASE + "#radar", BASE + "#investigations",
-                    BASE + "topics/", BASE + "#manifesto", "https://x.com/BugNaR0k"]
+                    BASE + "topics/", BASE + "search/", BASE + "#manifesto", "https://x.com/BugNaR0k"]
         for path, doc in self.docs.items():
             self.assertEqual(doc.main_nav_count, 1, path)
             self.assertEqual([urljoin(html_url(path), link)
@@ -155,7 +159,7 @@ class EditorialChecks(unittest.TestCase):
             self.assertEqual({e.text for e in item.findall("category")}, {CAT["topics"][t]["name"] for t in p["tags"]})
         sitemap = ET.parse(ROOT / "sitemap.xml")
         urls = [e.text for e in sitemap.findall("./s:url/s:loc", NS)]
-        self.assertEqual(set(urls), {html_url(path) for path in self.docs})
+        self.assertEqual(set(urls), {html_url(path) for path in self.docs if path != "404.html"})
         self.assertEqual(len(urls), len(set(urls)))
 
     def test_publication_metadata_sources_and_share_cards(self):
@@ -191,6 +195,54 @@ class EditorialChecks(unittest.TestCase):
                 original = Document(ROOT / p["source"])
                 expected_links = {link for link in original.links if link.startswith("https://")}
                 self.assertTrue(expected_links.issubset(doc.links), path)
+
+    def test_knowledge_graph_and_library(self):
+        graph = json.loads((ROOT / "network/graph.json").read_text(encoding="utf-8"))
+        nodes = {node["id"]: node for node in graph["nodes"]}
+        self.assertEqual(len(nodes), len(graph["nodes"]))
+        self.assertIn(graph["defaultId"], nodes)
+        edges = {(frozenset((e["a"], e["b"])), e["type"]) for e in graph["edges"]}
+        self.assertEqual(len(edges), len(graph["edges"]))
+        expected = set()
+        source_ids = {}
+        # Independent FNV-1a derivation of the stable URL reference IDs.
+        for p in PUBS:
+            self.assertEqual(nodes[p["id"]]["kind"], "publication")
+            for tag in p["tags"]:
+                expected.add((frozenset((p["id"], "topic:" + tag)), "topic"))
+            for relation in p["related"]:
+                expected.add((frozenset((p["id"], relation["id"])), "related"))
+            for source in p["sources"]:
+                h = 2166136261
+                for c in source["url"]:
+                    h = ((h ^ ord(c)) * 16777619) & 0xFFFFFFFF
+                ref = f"ref-{h:08x}"
+                source_ids[source["url"]] = ref
+                expected.add((frozenset((p["id"], ref)), "source"))
+                self.assertIn(ref, self.docs["sources/index.html"].ids)
+                self.assertIn(source["url"], self.docs["sources/index.html"].links)
+        self.assertEqual(edges, expected)
+        self.assertEqual({n["id"] for n in nodes.values() if n["kind"] == "source"}, set(source_ids.values()))
+        self.assertTrue(all(a in nodes for edge, _ in edges for a in edge))
+        for p in PUBS:
+            exported = (ROOT / ("exports/" + p["id"].lower() + ".md")).read_text(encoding="utf-8")
+            self.assertIn(BASE + p["path"], exported)
+            self.assertTrue(all(s["url"] in exported for s in p["sources"]))
+            self.assertNotIn("](#source-", exported)
+        self.assertIn("66/66", (ROOT / "exports/inv-002.md").read_text(encoding="utf-8"))
+        self.assertIn("198 800", (ROOT / "exports/inv-002.md").read_text(encoding="utf-8"))
+
+    def test_static_runtime_budget(self):
+        # Budget is a regression guard, not a Lighthouse score.
+        for asset in ["assets/knowledge.js", "assets/knowledge.css", "assets/radar.js"]:
+            self.assertLess((ROOT / asset).stat().st_size, 16000, asset)
+        for path in self.docs:
+            html = (ROOT / path).read_text(encoding="utf-8")
+            self.assertNotIn(chr(0x2014), html, path)
+            self.assertLess(len(html.encode("utf-8")), 150000, path)
+        for path in ["search/index.html", "network/index.html"]:
+            self.assertIn("../assets/knowledge.js", self.docs[path].links)
+        self.assertTrue((ROOT / ".nojekyll").is_file(), "Raw Markdown exports require a static Pages deployment")
 
     def test_topic_membership(self):
         for tag in {t for p in PUBS for t in p["tags"]}:

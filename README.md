@@ -59,6 +59,14 @@ The site remains static. GitHub Pages serves the committed generated files; no N
 
 [Topics](https://bugnarokdev.github.io/explore/topics/) · [RSS feed](https://bugnarokdev.github.io/explore/feed.xml)
 
+## Knowledge & Experience / Lot 05
+
+The knowledge index is derived from the same public catalog. Search filters all publication, topic and source records locally, including publication body text. The source library deduplicates exact URLs and preserves publication-specific context. It indexes the documents linked by EXPLORE, not every reference inside the independently hosted studies, and does not attest that external URLs are still reachable or that their claims are true.
+
+The network displays a selected node and its direct neighbors. Edges have three distinct meanings: topic membership, explicit editorial relation, and linked source. An accessible text list remains available without JavaScript. The JSON graph is downloadable. Chronological navigation and Markdown text editions are generated for each publication; illustrated dossiers link to their original graphics and full research. The static 404 uses the project-root path so it works for nested missing URLs; it is excluded from the sitemap.
+
+No backend, framework, telemetry, browser storage or external assets were added. Local JS and HTML size guards are regression budgets, not measured page-load or Lighthouse scores. The complete public release still requires visual review on physical devices, a live deployment check and social crawler verification.
+
 ## Structure
 
 - `index.html`: focused home with hero, THE RADAR, operating principles and footer.
@@ -84,4 +92,4 @@ The site remains static. GitHub Pages serves the committed generated files; no N
 
 ## Deployment
 
-Enable GitHub Pages from `main`, root folder (`/`). Intended URL: https://bugnarokdev.github.io/explore/
+Enable GitHub Pages from `main`, root folder (`/`). The committed `.nojekyll` marker serves generated files as-is, including downloadable Markdown. All source material in this public repository is public; do not put credentials, private notes or unpublished work in the deployment tree. Intended URL: https://bugnarokdev.github.io/explore/
