@@ -21,6 +21,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23131313'/%3E%3Cpath d='M13 14h31v8H22v6h18v8H22v6h22v8H13z' fill='%23f4f1e9'/%3E%3Crect x='47' y='42' width='8' height='8' fill='%23ff8d48'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/radar.css">
+<link rel="stylesheet" href="assets/editorial.css">
+<link rel="alternate" type="application/rss+xml" title="EXPLORE RSS" href="feed.xml">
 <script src="assets/radar.js" defer></script>
 </head>
 <body>
@@ -50,19 +52,14 @@
 </nav>
 <section id="radar" class="radar-panel" data-panel aria-labelledby="radar-panel-title">
 <h3 id="radar-panel-title" class="radar-panel-title">On the radar</h3>
-<div class="radar-filters" data-filters hidden role="group" aria-label="Filter signals">
-<button type="button" data-filter="all" aria-pressed="true">All <span>01</span></button>
-<button type="button" data-filter="engineering" aria-pressed="false">Engineering <span>01</span></button>
-<button type="button" data-filter="internet" aria-pressed="false">Internet &amp; society <span>00</span></button>
-<button type="button" data-filter="ai" aria-pressed="false">AI <span>00</span></button>
-</div>
+<div class="radar-filters" data-filters hidden role="group" aria-label="Filter signals"><button type="button" data-filter="all" aria-pressed="true">All <span>01</span></button><button type="button" data-filter="engineering" aria-pressed="false">Engineering <span>01</span></button><button type="button" data-filter="internet" aria-pressed="false">Internet &amp; society <span>00</span></button><button type="button" data-filter="ai" aria-pressed="false">AI <span>00</span></button></div>
 <article id="signal-001" class="radar-lead" data-category="engineering">
 <div class="radar-lead-main">
 <div class="radar-meta"><span class="radar-code">SIG-001 / ENGINEERING</span><time datetime="2026-12-13">13 DEC 2026</time></div>
-<h4>Discord is rewriting<br>the desktop<span class="accent">.</span></h4>
+<h4>Discord is rewriting the desktop<span class="accent">.</span></h4>
 <p class="radar-deck">Goodbye Electron. Hello Rust + GPUI?</p>
-<p>Project Phoenix is entering Nitro early access. Discord's Rust rewrite and GPUI's newly independent repository put native, GPU-rendered interfaces firmly on our radar.</p>
-<div class="radar-status"><span class="signal" aria-hidden="true"></span>NITRO EARLY ACCESS <span> / Not a general release</span></div>
+<p>Project Phoenix is entering Nitro early access. Discord&#39;s Rust rewrite and GPUI&#39;s newly independent repository put native, GPU-rendered interfaces firmly on our radar.</p>
+<div class="radar-status"><span class="signal" aria-hidden="true"></span>NITRO EARLY ACCESS / Not general release</div>
 <div class="actions"><a class="btn primary" href="signals/001-discord-phoenix/">Read the signal <span aria-hidden="true">↗</span></a><a class="btn" href="investigations/002-inside-zed/">Related investigation / 002 <span aria-hidden="true">↗</span></a></div>
 </div>
 <figure class="radar-stack" aria-labelledby="stack-title">
@@ -72,19 +69,16 @@
 <div class="radar-stack-block next"><span>PHOENIX / EARLY ACCESS</span><strong>Rust + GPUI</strong><small>Native GPU-rendered interface</small></div>
 <p>Conceptual sketch, not a benchmark. Architecture details: <a href="https://www.invenglobal.com/articles/28182/discord-cto-confirms-the-desktop-and-mobile-apps-are-being-rebuilt-in-rust">CTO reporting ↗</a>.</p>
 </figure>
-<div class="radar-source-line"><span>PRIMARY SOURCES</span><a href="https://support.discord.com/hc/en-us/articles/45653406599575-How-to-Try-Discord-Phoenix-with-Nitro-Early-Access">Discord / 10 Dec ↗</a><a href="https://zed.dev/blog/gpui-own-repository">Zed / 09 Dec ↗</a><span>RUST / GPUI / NATIVE UI</span></div>
+<div class="radar-source-line"><span>PRIMARY SOURCES</span><a href="https://support.discord.com/hc/en-us/articles/45653406599575-How-to-Try-Discord-Phoenix-with-Nitro-Early-Access">Discord / 10 Dec ↗</a><a href="https://zed.dev/blog/gpui-own-repository">Zed / 09 Dec ↗</a><span class="editorial-tags compact"><a href="topics/rust/" rel="tag">Rust</a> <a href="topics/gpui/" rel="tag">GPUI</a> <a href="topics/native-ui/" rel="tag">Native UI</a> <a href="topics/electron/" rel="tag">Electron</a> <a href="topics/discord/" rel="tag">Discord</a> <a href="topics/zed/" rel="tag">Zed</a></span></div>
 </article>
+
 <p class="radar-empty" data-empty hidden role="status">No signal filed here yet. We're not going to invent one.</p>
 </section>
 <section id="investigations" class="radar-panel" data-panel aria-labelledby="investigations-panel-title">
 <h3 id="investigations-panel-title" class="radar-panel-title"><span id="experiments"><span id="experiments-title">Investigations</span></span></h3>
-<div class="radar-filters" data-filters hidden role="group" aria-label="Filter investigations">
-<button type="button" data-filter="all" aria-pressed="true">All <span>02</span></button><button type="button" data-filter="internet" aria-pressed="false">Internet &amp; society <span>01</span></button><button type="button" data-filter="engineering" aria-pressed="false">Engineering <span>01</span></button>
-</div>
-<div class="radar-entries">
-<article id="experiment-001" class="radar-entry" data-category="internet"><p class="radar-code">INV-001 / INTERNET &amp; SOCIETY</p><h4>Internet Border Office.</h4><p>Broadcasting rights, DNS and digital freedom in Europe. The original evidence is available in six languages.</p><a class="btn" href="investigations/001-internet-border-office/">Open dossier 001 <span aria-hidden="true">↗</span></a></article>
-<article id="experiment-002" class="radar-entry" data-category="engineering"><p class="radar-code">INV-002 / ENGINEERING</p><h4 id="inside-zed-title">Inside Zed.</h4><p>Two pinned revisions, a paired experimental protocol and a source-first exploration of a modern Rust editor.</p><a class="btn" href="investigations/002-inside-zed/">Open dossier 002 <span aria-hidden="true">↗</span></a></article>
-</div>
+<div class="radar-filters" data-filters hidden role="group" aria-label="Filter investigations"><button type="button" data-filter="all" aria-pressed="true">All <span>02</span></button><button type="button" data-filter="engineering" aria-pressed="false">Engineering <span>01</span></button><button type="button" data-filter="internet" aria-pressed="false">Internet &amp; society <span>01</span></button></div>
+<div class="radar-entries"><article id="experiment-002" data-category="engineering" class="radar-entry"><p class="radar-code">INV-002 / ENGINEERING</p><h4 id="inside-zed-title">Inside Zed.</h4><p>Two pinned revisions, a paired experimental protocol and a source-first exploration of a modern Rust editor.</p><nav class="editorial-tags" aria-label="Publication topics"><a href="topics/rust/" rel="tag">Rust</a><a href="topics/gpui/" rel="tag">GPUI</a><a href="topics/native-ui/" rel="tag">Native UI</a><a href="topics/zed/" rel="tag">Zed</a><a href="topics/performance/" rel="tag">Performance</a></nav><a class="btn" href="investigations/002-inside-zed/">Open dossier 002 <span aria-hidden="true">↗</span></a></article>
+<article id="experiment-001" data-category="internet" class="radar-entry"><p class="radar-code">INV-001 / INTERNET &amp; SOCIETY</p><h4>Internet Border Office.</h4><p>Broadcasting rights, DNS and digital freedom in Europe. The original evidence is available in six languages.</p><nav class="editorial-tags" aria-label="Publication topics"><a href="topics/dns/" rel="tag">DNS</a><a href="topics/digital-rights/" rel="tag">Digital rights</a><a href="topics/broadcasting/" rel="tag">Broadcasting rights</a><a href="topics/europe/" rel="tag">Europe</a></nav><a class="btn" href="investigations/001-internet-border-office/">Open dossier 001 <span aria-hidden="true">↗</span></a></article></div>
 <p class="radar-empty" data-empty hidden role="status">No investigation in this category.</p>
 </section>
 <section id="lab-notes" class="radar-panel" data-panel aria-labelledby="lab-panel-title">
@@ -97,14 +91,9 @@
 </section>
 <section id="archive" class="radar-panel" data-panel aria-labelledby="archive-panel-title">
 <h3 id="archive-panel-title" class="radar-panel-title">Archive</h3>
-<nav class="radar-subnav" aria-label="Archive years"><a href="#archive-2026">2026 ↓</a></nav>
-<ol id="archive-2026" class="radar-timeline">
-<li><time datetime="2026-12-13">13 DEC</time><div><span class="radar-code">SIG-001 / SIGNAL</span><a href="signals/001-discord-phoenix/">Discord Phoenix / Rust + GPUI ↗</a></div></li>
-<li><time datetime="2026-12-12">12 DEC</time><div><span class="radar-code">INV-002 / SECOND EDITION</span><a href="investigations/002-inside-zed/">Inside Zed / paired measurements ↗</a></div></li>
-<li><time datetime="2026-12-10">10 DEC</time><div><span class="radar-code">INV-001 / DOCUMENTARY EDITION</span><a href="investigations/001-internet-border-office/">Internet Border Office ↗</a></div></li>
-</ol>
+<nav class="radar-subnav" aria-label="Archive years"><a href="#archive-2026">2026 ↓</a></nav><ol id="archive-2026" class="radar-timeline"><li><time datetime="2026-12-13">13 DEC</time><div><span class="radar-code">SIG-001 / SIGNAL</span><a href="signals/001-discord-phoenix/">Discord Phoenix / Rust + GPUI ↗</a></div></li><li><time datetime="2026-12-12">12 DEC</time><div><span class="radar-code">INV-002 / SECOND EDITION</span><a href="investigations/002-inside-zed/">Inside Zed / paired measurements ↗</a></div></li><li><time datetime="2026-12-10">10 DEC</time><div><span class="radar-code">INV-001 / DOCUMENTARY EDITION</span><a href="investigations/001-internet-border-office/">Internet Border Office ↗</a></div></li></ol>
 </section>
-<div class="radar-footer"><span>INDEPENDENT SIGNALS / NOT A LIVE NEWS FEED</span><span>Sources first. Curiosity second to none.</span></div>
+<div class="radar-footer"><span>INDEPENDENT SIGNALS / NOT A LIVE NEWS FEED</span><span><a href="topics/">Topics</a> · <a href="feed.xml">RSS</a></span></div>
 </div>
 </section>
 <section id="manifesto" class="section manifesto" aria-labelledby="manifesto-title">

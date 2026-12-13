@@ -3,20 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>002 / Inside Zed | EXPLORE.</title>
-<meta name="description" content="Independent Rust engineering research: a paired experimental protocol, source comparison and measurements across two pinned Zed revisions.">
+<title>Inside Zed. | EXPLORE.</title>
+<meta name="description" content="Two pinned revisions, a paired experimental protocol and a source-first exploration of a modern Rust editor.">
 <meta name="author" content="BugNaR0k">
 <meta name="theme-color" content="#131313">
 <link rel="canonical" href="https://bugnarokdev.github.io/explore/investigations/002-inside-zed/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="002 / Inside Zed | EXPLORE.">
-<meta property="og:description" content="Independent Rust engineering research: a paired experimental protocol, source comparison and measurements across two pinned Zed revisions.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EXPLORE.">
+<meta property="og:title" content="Inside Zed. | EXPLORE.">
+<meta property="og:description" content="Two pinned revisions, a paired experimental protocol and a source-first exploration of a modern Rust editor.">
 <meta property="og:url" content="https://bugnarokdev.github.io/explore/investigations/002-inside-zed/">
 <meta property="og:locale" content="en_GB">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://bugnarokdev.github.io/explore/assets/share/inv-002.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EXPLORE. / INV-002 / INSIDE ZED / RUST / SOURCE FIRST / MEASUREMENTS">
+<meta property="article:modified_time" content="2026-12-13">
+<meta property="article:tag" content="Rust">
+<meta property="article:tag" content="GPUI">
+<meta property="article:tag" content="Native UI">
+<meta property="article:tag" content="Zed">
+<meta property="article:tag" content="Performance">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@BugNaR0k">
+<meta name="twitter:title" content="Inside Zed. | EXPLORE.">
+<meta name="twitter:description" content="Two pinned revisions, a paired experimental protocol and a source-first exploration of a modern Rust editor.">
+<meta name="twitter:image" content="https://bugnarokdev.github.io/explore/assets/share/inv-002.png">
+<meta name="twitter:image:alt" content="EXPLORE. / INV-002 / INSIDE ZED / RUST / SOURCE FIRST / MEASUREMENTS">
+<link rel="alternate" type="application/rss+xml" title="EXPLORE RSS" href="../../feed.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23131313'/%3E%3Cpath d='M13 14h31v8H22v6h18v8H22v6h22v8H13z' fill='%23f4f1e9'/%3E%3Crect x='47' y='42' width='8' height='8' fill='%23ff8d48'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/editorial.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,6 +60,7 @@
 <p class="labnote" id="research-boundary"><b>Research status:</b> text-engine evidence verified. Graphical GPUI investigation remains open.</p>
 </article>
 <nav class="dossier-related" aria-label="Continue exploring"><a class="btn" href="../../#investigations">All investigations</a><a href="../001-internet-border-office/">Previous / 001 — Internet Border Office ↗</a><a href="../../signals/001-discord-phoenix/">Related signal / SIG-001 — Discord Phoenix ↗</a></nav>
+<aside class="editorial-dossier" aria-label="Editorial record"><div class="editorial-meta"><span>Research second edition <time datetime="2026-12-12">12 DEC 2026</time></span><strong>TEXT-ENGINE EVIDENCE / GRAPHICS OPEN</strong><a href="#revisions">Revision v1.0 ↗</a></div><nav class="editorial-tags" aria-label="Publication topics"><a href="../../topics/rust/" rel="tag">Rust</a><a href="../../topics/gpui/" rel="tag">GPUI</a><a href="../../topics/native-ui/" rel="tag">Native UI</a><a href="../../topics/zed/" rel="tag">Zed</a><a href="../../topics/performance/" rel="tag">Performance</a></nav><section class="editorial-related" aria-labelledby="connections-title"><h2 id="connections-title">Related publications</h2><ul><li><a href="../../signals/001-discord-phoenix/">SIG-001 / Discord is rewriting the desktop.</a><small>A related signal on Discord Phoenix and the GPUI ecosystem.</small></li></ul></section><section id="revisions" class="editorial-revisions" aria-labelledby="revision-title"><h2 id="revision-title">Revision history</h2><ol><li><strong>v1.0</strong> <time datetime="2026-12-13">13 DEC 2026</time><p>First recorded editorial revision of the EXPLORE dossier. Both research editions and experimental boundaries remain unchanged.</p></li></ol><p class="editorial-small">Revision history refers to this EXPLORE publication, not the version history of externally hosted research or software.</p></section><nav class="editorial-share" aria-label="Share publication"><a class="btn" href="https://twitter.com/intent/tweet?text=Inside%20Zed.%20%7C%20EXPLORE.&amp;url=https%3A%2F%2Fbugnarokdev.github.io%2Fexplore%2Finvestigations%2F002-inside-zed%2F" target="_blank" rel="noopener noreferrer">Share on X ↗</a><a href="https://bugnarokdev.github.io/explore/investigations/002-inside-zed/">Permanent link</a><a href="../../feed.xml">RSS</a></nav></aside>
 </main>
 <footer class="footer"><div><b>MADE IN BUGNAROK.</b><br>© 2026 <a href="https://x.com/BugNaR0k">@BugNaR0k</a> / <a href="https://github.com/bugnarokdev/explore">Source code ↗</a><br><a href="https://twitter.com/intent/tweet?text=EXPLORE.%20Serious%20research.%20Unserious%20interfaces.%0AAn%20independent%20playground%20for%20the%20curious.%0AMade%20in%20Bugnarok.%20%40BugNaR0k&amp;url=https%3A%2F%2Fbugnarokdev.github.io%2Fexplore%2F" target="_blank" rel="noopener noreferrer">Share EXPLORE on X ↗</a></div><details><summary>Completely unnecessary legal department</summary><p>We asked the legal department. Then we remembered there isn't one. Satire is satire. The facts are in the linked dossier. Hosting and external destinations have their own policies.</p></details></footer>
 </div>

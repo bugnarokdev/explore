@@ -1,0 +1,23 @@
+[
+  "assets/share/inv-001.png",
+  "assets/share/inv-002.png",
+  "assets/share/sig-001.png",
+  "feed.xml",
+  "index.html",
+  "investigations/001-internet-border-office/index.html",
+  "investigations/002-inside-zed/index.html",
+  "signals/001-discord-phoenix/index.html",
+  "sitemap.xml",
+  "topics/broadcasting/index.html",
+  "topics/digital-rights/index.html",
+  "topics/discord/index.html",
+  "topics/dns/index.html",
+  "topics/electron/index.html",
+  "topics/europe/index.html",
+  "topics/gpui/index.html",
+  "topics/index.html",
+  "topics/native-ui/index.html",
+  "topics/performance/index.html",
+  "topics/rust/index.html",
+  "topics/zed/index.html"
+]

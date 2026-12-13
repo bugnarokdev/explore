@@ -31,6 +31,34 @@ A dated editorial desk with four sections: On the radar, Investigations, Lab not
 
 The homepage is the editorial desk, not a long collection of full dossiers. The original investigation content has moved unchanged in substance to dedicated pages. Legacy home fragments `#experiments`, `#experiment-001`, `#experiment-002` and `#inside-zed-title` resolve to the Investigations tab and its entries. Without JavaScript, the cards remain directly accessible. Navigation and filters are progressively enhanced with a small local script. Without JavaScript, all editorial panels remain visible and navigable; filter controls are hidden. Keyboard support follows the tab pattern (Left/Right, Home/End, Enter/Space). Signals have stable standalone URLs.
 
+## Editorial foundation / Lot 04
+
+The catalog in `_editorial/catalog.json` holds publication IDs, paths, topic membership, relationships, source records and explicitly maintained revision histories. Publication dates identify the original research edition or signal; the RSS publication date is the first recorded editorial revision in EXPLORE, not a reconstructed timestamp of the earlier external research.
+
+- Signals are written in a deliberately small Markdown subset (paragraphs, H2/H3, emphasis, links, lists, fenced code). Source references use `[1](#source-1)` and the numbered source records in the catalog. Raw HTML is escaped.
+- The two existing illustrated investigation pages keep their authored HTML templates, diagrams, tables and evidence links. They use the same metadata, topics, revisions and sharing system. They are not presented as newly measured or rewritten investigations.
+- The homepage cards, filters and archive, topic index and individual topic pages, RSS, sitemap and publication-specific 1200 × 630 PNG cards are generated from the catalog. The two Lab notes cards remain explicitly authored in the home template.
+- The share graphics are offline-generated retro bitmap designs, without external fonts, images or web services. They are served as real PNG files. Preview rendering on third-party social networks depends on their crawlers and caches.
+
+### Publish or revise
+
+1. Edit the appropriate Markdown source or trusted HTML template under `_editorial/content/`.
+2. Add or update the catalog record; append a dated revision with a meaningful note when changing a published article. Keep its ID and URL stable. Add topics and related IDs only when supported by the content.
+3. Run the following commands with Node.js 22 and Python 3.12:
+
+```sh
+node _editorial/build.mjs
+node _editorial/build.mjs --check
+node --test tests/check_editorial.mjs
+python tests/check_editorial.py
+```
+
+Commit the sources and all changed generated outputs together. The check command rejects drift. If removing a generated publication or topic, explicitly remove its obsolete files and update the generated manifest as part of the reviewed change; never silently delete a public URL. Chromium regression tests run in CI with the existing Playwright setup.
+
+The site remains static. GitHub Pages serves the committed generated files; no Node process, database, external package or CI write token is needed in production. Keep the existing Pages configuration.
+
+[Topics](https://bugnarokdev.github.io/explore/topics/) · [RSS feed](https://bugnarokdev.github.io/explore/feed.xml)
+
 ## Structure
 
 - `index.html`: focused home with hero, THE RADAR, operating principles and footer.
@@ -38,6 +66,11 @@ The homepage is the editorial desk, not a long collection of full dossiers. The 
 - `investigations/001-internet-border-office/index.html`, `investigations/002-inside-zed/index.html`: complete standalone dossier pages.
 - `assets/radar.css`, `assets/radar.js`: responsive, accessible editorial navigation; no runtime dependencies.
 - `signals/001-discord-phoenix/index.html`: independently linkable, sourced first signal.
+- `_editorial/core.mjs`, `_editorial/build.mjs`: dependency-free deterministic generator and drift-check CLI.
+- `_editorial/generated.json`: generated-file manifest.
+- `assets/editorial.css`, `assets/share/`: editorial components and generated PNG cards.
+- `topics/`, `feed.xml`: generated knowledge index and RSS.
+- `tests/check_editorial.mjs`, `tests/check_editorial.py`: generator validation, HTML/XML consistency and binary PNG verification.
 - `tests/check_radar.py`: Chromium interaction and no-JavaScript regression checks.
 - `assets/chibi.webp`: small cropped portrait from the author's original Chibi Bugnarok reference sheet.
 - `sitemap.xml`: canonical URLs of the landing, signals and investigations.

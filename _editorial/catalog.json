@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "site": {
+    "base_url": "https://bugnarokdev.github.io/explore/",
+    "title": "EXPLORE.",
+    "description": "Serious research. Unserious interfaces.",
+    "author": "BugNaR0k"
+  },
+  "topics": {
+    "rust": {
+      "name": "Rust",
+      "description": "Systems engineering and native applications."
+    },
+    "gpui": {
+      "name": "GPUI",
+      "description": "GPU-rendered interfaces and the framework originating in Zed."
+    },
+    "native-ui": {
+      "name": "Native UI",
+      "description": "Desktop architectures and graphical interfaces."
+    },
+    "electron": {
+      "name": "Electron",
+      "description": "Web-based desktop application architecture and alternatives."
+    },
+    "discord": {
+      "name": "Discord",
+      "description": "Engineering developments in the Discord client."
+    },
+    "zed": {
+      "name": "Zed",
+      "description": "Independent research and developments around the Zed editor."
+    },
+    "performance": {
+      "name": "Performance",
+      "description": "Measurement, reproducibility and the limits of performance claims."
+    },
+    "dns": {
+      "name": "DNS",
+      "description": "Naming infrastructure, resolvers and Internet access."
+    },
+    "digital-rights": {
+      "name": "Digital rights",
+      "description": "Digital freedom and territorial enforcement."
+    },
+    "broadcasting": {
+      "name": "Broadcasting rights",
+      "description": "Economics and enforcement of sports broadcasting rights."
+    },
+    "europe": {
+      "name": "Europe",
+      "description": "European digital society and infrastructure."
+    }
+  },
+  "publications": [
+    {
+      "id": "SIG-001",
+      "kind": "signal",
+      "path": "signals/001-discord-phoenix/",
+      "source": "_editorial/content/discord-phoenix.md",
+      "title": "Discord is rewriting the desktop.",
+      "deck": "Goodbye Electron. Hello Rust + GPUI?",
+      "summary": "Project Phoenix is entering Nitro early access. Discord's Rust rewrite and GPUI's newly independent repository put native, GPU-rendered interfaces firmly on our radar.",
+      "archive_title": "Discord Phoenix / Rust + GPUI",
+      "archive_label": "SIGNAL",
+      "date": "2026-12-13",
+      "date_context": "Signal first filed",
+      "category": "engineering",
+      "status": "NITRO EARLY ACCESS / Not general release",
+      "tags": [
+        "rust",
+        "gpui",
+        "native-ui",
+        "electron",
+        "discord",
+        "zed"
+      ],
+      "related": [
+        {
+          "id": "INV-002",
+          "reason": "The independent text-engine study and the limits of existing graphical evidence."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.youtube.com/watch?v=y1PDr15raAA",
+          "title": "Discord — Rebuilding Discord in Rust / Project Phoenix",
+          "note": "Official announcement video · 7 November 2026."
+        },
+        {
+          "url": "https://zed.dev/blog/gpui-own-repository",
+          "title": "Zed — GPUI Has Its Own Repository",
+          "note": "Primary maintainer announcement · 9 December 2026."
+        },
+        {
+          "url": "https://support.discord.com/hc/en-us/articles/45653406599575-How-to-Try-Discord-Phoenix-with-Nitro-Early-Access",
+          "title": "Discord Support — How to Try Discord Phoenix with Nitro Early Access",
+          "note": "Primary rollout documentation · updated 10 December 2026; checked 13 December 2026."
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=MFZjSrTWq9g",
+          "title": "Discord — We rewrote Discord in Rust / Nitro Early Access",
+          "note": "Official rollout video · 10 December 2026."
+        },
+        {
+          "url": "https://gpui.rs/",
+          "title": "GPUI — official framework website",
+          "note": "Project documentation · checked 13 December 2026."
+        },
+        {
+          "url": "https://www.invenglobal.com/articles/28182/discord-cto-confirms-the-desktop-and-mobile-apps-are-being-rebuilt-in-rust",
+          "title": "Inven Global — Discord CTO confirms the desktop and mobile apps are being rebuilt in Rust",
+          "note": "Secondary reporting of the CTO's architecture statements · 4 November 2026. The linked original X post was not independently accessible during verification."
+        },
+        {
+          "url": "https://www.reddit.com/r/discordapp/comments/1yhsdtf/discord_phoenix_is_out_for_nitro_early_access/",
+          "title": "Discord staff reply — Linux rollout clarification",
+          "note": "10 December 2026 · staff reply attributed to GM_Aesop; conflicts with the retrieved support article. Linux availability not independently tested."
+        }
+      ],
+      "disclaimer": "Independent signal. No affiliation with Discord or Zed.",
+      "sections": {
+        "claims-are-not-measurements": "boundary",
+        "inside-zed": "related"
+      },
+      "feature_template": "_editorial/templates/phoenix-card.html",
+      "revisions": [
+        {
+          "version": "1.0",
+          "date": "2026-12-13",
+          "note": "First recorded editorial revision. Existing signal migrated to Markdown; source qualifications and evidence boundaries retained."
+        }
+      ],
+      "card": {
+        "lines": [
+          "DISCORD",
+          "PHOENIX"
+        ],
+        "subtitle": "RUST / GPUI / NATIVE UI",
+        "motif": "signal"
+      },
+      "feature_sources": [
+        {
+          "number": 3,
+          "label": "Discord / 10 Dec"
+        },
+        {
+          "number": 2,
+          "label": "Zed / 09 Dec"
+        }
+      ],
+      "feature_architecture_source": 6
+    },
+    {
+      "id": "INV-001",
+      "kind": "investigation",
+      "path": "investigations/001-internet-border-office/",
+      "source": "_editorial/content/internet-border-office.html",
+      "title": "Internet Border Office.",
+      "summary": "Broadcasting rights, DNS and digital freedom in Europe. The original evidence is available in six languages.",
+      "archive_title": "Internet Border Office",
+      "archive_label": "DOCUMENTARY EDITION",
+      "date": "2026-12-10",
+      "date_context": "Original documentary edition",
+      "category": "internet",
+      "status": "OPEN INVESTIGATION",
+      "tags": [
+        "dns",
+        "digital-rights",
+        "broadcasting",
+        "europe"
+      ],
+      "related": [],
+      "revisions": [
+        {
+          "version": "1.0",
+          "date": "2026-12-13",
+          "note": "First recorded editorial revision of the EXPLORE dossier. The original documentary editions and links are retained; this does not revise the underlying report."
+        }
+      ],
+      "card": {
+        "lines": [
+          "INTERNET",
+          "BORDER OFFICE"
+        ],
+        "subtitle": "DNS / DIGITAL RIGHTS / EUROPE",
+        "motif": "border"
+      }
+    },
+    {
+      "id": "INV-002",
+      "kind": "investigation",
+      "path": "investigations/002-inside-zed/",
+      "source": "_editorial/content/inside-zed.html",
+      "title": "Inside Zed.",
+      "summary": "Two pinned revisions, a paired experimental protocol and a source-first exploration of a modern Rust editor.",
+      "archive_title": "Inside Zed / paired measurements",
+      "archive_label": "SECOND EDITION",
+      "date": "2026-12-12",
+      "date_context": "Research second edition",
+      "category": "engineering",
+      "status": "TEXT-ENGINE EVIDENCE / GRAPHICS OPEN",
+      "tags": [
+        "rust",
+        "gpui",
+        "native-ui",
+        "zed",
+        "performance"
+      ],
+      "related": [
+        {
+          "id": "SIG-001",
+          "reason": "A related signal on Discord Phoenix and the GPUI ecosystem."
+        }
+      ],
+      "revisions": [
+        {
+          "version": "1.0",
+          "date": "2026-12-13",
+          "note": "First recorded editorial revision of the EXPLORE dossier. Both research editions and experimental boundaries remain unchanged."
+        }
+      ],
+      "card": {
+        "lines": [
+          "INSIDE",
+          "ZED"
+        ],
+        "subtitle": "RUST / SOURCE FIRST / MEASUREMENTS",
+        "motif": "engine"
+      }
+    }
+  ]
+}

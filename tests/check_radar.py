@@ -98,8 +98,33 @@ try:
             expect(page).to_have_url(url + "signals/001-discord-phoenix/")
             page.get_by_role("link", name="Explore the related dossier ↗").click()
             expect(page).to_have_url(url + "investigations/002-inside-zed/")
+            # Topics, revision links and share cards work with the same responsive layout.
+            page.goto(url + "signals/001-discord-phoenix/")
+            expect(page.locator(".editorial-toc")).to_be_visible()
+            page.locator(".editorial-toc a[href='#claims-are-not-measurements']").click()
+            expect(page).to_have_url(url + "signals/001-discord-phoenix/#claims-are-not-measurements")
+            expect(page.locator("#claims-are-not-measurements")).to_be_visible()
+            page.locator(".editorial-meta a[href='#revisions']").click()
+            expect(page.locator("#revisions")).to_contain_text("v1.0")
+            page.locator("main .editorial-tags a[rel='tag']").filter(has_text="GPUI").click()
+            expect(page).to_have_url(url + "topics/gpui/")
+            expect(page.get_by_role("heading", level=1)).to_contain_text("GPUI")
+            assert page.locator("main .radar-entry").count() == 2
+            assert page.locator("main").evaluate("(el) => el.scrollWidth <= el.clientWidth + 2"), f"Topic overflow at {width}px"
+            page.locator("main .radar-entry a.btn[href='../../investigations/002-inside-zed/']").click()
+            expect(page).to_have_url(url + "investigations/002-inside-zed/")
+            expect(page.locator("#revisions")).to_contain_text("v1.0")
+            assert page.evaluate("""async (base) => {
+              for (const name of ["inv-001", "inv-002", "sig-001"]) {
+                const image = new Image();
+                image.src = base + "assets/share/" + name + ".png";
+                await image.decode();
+                if (image.naturalWidth !== 1200 || image.naturalHeight !== 630) return false;
+              }
+              return true;
+            }""", url)
             assert not errors, errors
-            print(f"Enhanced navigation passed at {width}px", flush=True)
+            print(f"Enhanced navigation and editorial topics passed at {width}px", flush=True)
             page.close()
         page = browser.new_page(java_script_enabled=False, viewport={"width": 1280, "height": 900})
         assert page.goto(url).ok
@@ -134,7 +159,16 @@ try:
         page.get_by_role("link", name="← Back to investigations").click()
         page.goto(url + "#experiment-001")
         expect(page.locator("#experiment-001")).to_be_visible()
-        print("No-JavaScript navigation and standalone dossiers passed", flush=True)
+        page.goto(url + "signals/001-discord-phoenix/")
+        page.locator("main .editorial-tags a[rel='tag']").filter(has_text="GPUI").click()
+        expect(page).to_have_url(url + "topics/gpui/")
+        assert page.locator("main .radar-entry").count() == 2
+        page.locator("main .radar-entry a.btn[href='../../signals/001-discord-phoenix/']").click()
+        expect(page.get_by_role("heading", level=1)).to_contain_text("Discord is rewriting the desktop")
+        page.locator(".editorial-toc a[href='#revisions']").click()
+        expect(page).to_have_url(url + "signals/001-discord-phoenix/#revisions")
+        expect(page.locator("#revisions")).to_contain_text("v1.0")
+        print("No-JavaScript navigation, dossiers and editorial topics passed", flush=True)
         browser.close()
     print("Radar: 3 viewport runs + no-JavaScript fallback passed.")
 finally:
