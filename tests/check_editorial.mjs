@@ -1,0 +1,72 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { join, relative } from "node:path";
+import { editorialBuild } from "../_editorial/core.mjs";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const inputs = {};
+function gather(dir) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) gather(path);
+    else if (/\.(json|html|md)$/.test(entry.name) && entry.name !== "generated.json")
+      inputs[relative(root, path).replaceAll("\\", "/")] = readFileSync(path, "utf8");
+  }
+}
+gather(join(root, "_editorial"));
+const catalogPath = "_editorial/catalog.json";
+function changed(mutate) {
+  const catalog = JSON.parse(inputs[catalogPath]);
+  mutate(catalog);
+  return {...inputs, [catalogPath]: JSON.stringify(catalog)};
+}
+const sourcePath = JSON.parse(inputs[catalogPath]).publications.find(p => p.kind === "signal").source;
+test("byte-for-byte deterministic generation, with no external state", () => {
+  const first = editorialBuild(inputs), second = editorialBuild(inputs);
+  assert.deepEqual(first, second);
+  assert.ok(first["feed.xml"]);
+  assert.ok(first["topics/gpui/index.html"]);
+});
+test("reject duplicate publication IDs", () => {
+  assert.throws(() => editorialBuild(changed(c => c.publications.push(c.publications[0]))), /Duplicate IDs/);
+});
+test("reject undefined topic and dangling relation", () => {
+  assert.throws(() => editorialBuild(changed(c => c.publications[0].tags.push("unknown-topic"))), /Unknown topic/);
+  assert.throws(() => editorialBuild(changed(c => c.publications[0].related.push({id:"INV-999", reason:"Test"}))), /Invalid relation/);
+});
+test("reject nonmonotonic revision and invalid dates", () => {
+  assert.throws(() => editorialBuild(changed(c => c.publications[0].revisions.push({version:"1.0",date:"2026-12-13",note:"Duplicate"}))), /Revision order/);
+  assert.throws(() => editorialBuild(changed(c => c.publications[0].date="2026-02-31")), /Invalid date/);
+});
+test("reject invalid source citations and unsafe links", () => {
+  assert.throws(() => editorialBuild({...inputs,[sourcePath]:inputs[sourcePath]+"\n[999](#source-999)\n"}), /Missing cited source/);
+  assert.throws(() => editorialBuild({...inputs,[sourcePath]:inputs[sourcePath]+"\n[unsafe](javascript:alert)\n"}), /Unsafe Markdown link/);
+});
+test("escape raw HTML in Markdown", () => {
+  const result = editorialBuild({...inputs,[sourcePath]:inputs[sourcePath]+"\n<script>alert(1)</script>\n"});
+  const html = result["signals/001-discord-phoenix/index.html"];
+  assert.ok(html.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
+  assert.ok(!html.includes("<script>alert(1)</script>"));
+});
+test("a new Markdown signal is indexed automatically", () => {
+  const extra = changed(c => {
+    const first = c.publications[0];
+    const p = {...first,id:"SIG-002",path:"signals/002-test-signal/",source:"_editorial/content/test-signal.md",title:"Test signal.",archive_title:"Test signal",tags:["rust"],related:[],card:{lines:["TEST","SIGNAL"],subtitle:"RUST / TEST",motif:"signal"}};
+    delete p.feature_template;
+    delete p.feature_sources;
+    delete p.feature_architecture_source;
+    delete p.sections;
+    c.publications.push(p);
+  });
+  extra["_editorial/content/test-signal.md"] = "## Test section\n\nA synthetic test fixture. [1](#source-1)\n";
+  const result = editorialBuild(extra);
+  assert.ok(result["signals/002-test-signal/index.html"]);
+  assert.ok(result["assets/share/sig-002.png"] instanceof Uint8Array);
+  assert.ok(result["index.html"].includes("02 signals"));
+  assert.ok(result["index.html"].includes('id="signal-002"'));
+  for (const path of ["feed.xml","sitemap.xml","topics/rust/index.html"])
+    assert.ok(result[path].includes("signals/002-test-signal/"), path);
+  assert.ok(!result["topics/gpui/index.html"].includes("signals/002-test-signal/"));
+});
