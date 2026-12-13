@@ -19,6 +19,7 @@ try:
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             assert page.goto(url).ok
+            assert page.locator(".mascot img").evaluate("(el) => el.complete && el.naturalWidth === 192 && el.naturalHeight === 192")
             header = page.get_by_role("navigation", name="Main navigation")
             expect(header.get_by_role("link", name="Topics", exact=True)).to_be_visible()
             assert header.evaluate("(el) => el.scrollWidth <= el.clientWidth + 2"), f"Header overflow at {width}px"
