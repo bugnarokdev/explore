@@ -80,7 +80,7 @@ No backend, framework, telemetry, browser storage or external assets were added.
 - `topics/`, `feed.xml`: generated knowledge index and RSS.
 - `tests/check_editorial.mjs`, `tests/check_editorial.py`: generator validation, HTML/XML consistency and binary PNG verification.
 - `tests/check_radar.py`: Chromium interaction and no-JavaScript regression checks.
-- `assets/chibi.webp`: small cropped portrait from the author's original Chibi Bugnarok reference sheet.
+- `assets/chibi.webp`: 192 × 192 WebP portrait optimized from the author's supplied HD Chibi Bugnarok artwork; original proportions and transparency retained.
 - `sitemap.xml`: canonical URLs of the landing, signals and investigations.
 
 ## Principles
