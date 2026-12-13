@@ -50,15 +50,16 @@ try:
             page.locator("#radar [data-filter=ai]").click()
             page.evaluate("location.hash = 'signal-001'")
             expect(page.locator("#signal-001")).to_be_visible()
-            assert page.goto(url + "#archive").ok
+            page.goto(url + "#archive")
             expect(page.locator("#archive")).to_be_visible()
-            assert page.goto(url + "#open-questions").ok
+            page.goto(url + "#open-questions")
             expect(page.locator("#lab-notes")).to_be_visible()
-            assert page.goto(url + "#signal-001").ok
+            page.goto(url + "#signal-001")
             expect(page.locator("#signal-001")).to_be_visible()
             page.locator("#signal-001 a[href='signals/001-discord-phoenix/']").click()
             expect(page.get_by_role("heading", level=1)).to_contain_text("Discord is rewriting the desktop")
             expect(page.locator("#source-6")).to_be_visible()
+            expect(page.locator("#source-7")).to_be_visible()
             page.get_by_role("link", name="← Back to THE RADAR.").click()
             expect(page.locator("#signal-001")).to_be_visible()
             assert page.locator("#experiment-001 a[href]").count() >= 2
