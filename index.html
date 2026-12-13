@@ -31,13 +31,15 @@
 .experiment{margin-top:clamp(34px,6vw,64px)}.research-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0}.research-grid>div{background:var(--bg);padding:clamp(12px,2.4vw,20px);min-width:0}.research-grid>div{display:flex;flex-direction:column}.research-grid dt{order:2;font:.69rem/1.5 var(--mono);color:var(--muted);margin:0;overflow-wrap:anywhere}.research-grid dd{order:1;margin:0 0 6px;font:750 clamp(1.3rem,3vw,2.1rem)/1.15 var(--mono);letter-spacing:-.05em;color:var(--fg)}.research-grid>div:first-child dd{color:var(--orange)}.research-caption{font:.7rem/1.6 var(--mono);color:var(--muted);margin-top:12px}.research-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.research-links .btn{min-width:0}.research-title{margin:0 0 15px}.research-title .eyebrow{margin-bottom:10px}
 @media(max-width:480px){.research-links{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="assets/radar.css">
+<script src="assets/radar.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="shell">
 <header class="top">
 <a class="mark" href="./" aria-label="Explore home">EXPLORE<span>.</span></a>
-<nav class="nav" aria-label="Main navigation"><a href="#experiments">Experiments</a><a href="#manifesto">Manifesto</a><a href="https://x.com/BugNaR0k">@BugNaR0k ↗</a></nav>
+<nav class="nav" aria-label="Main navigation"><a href="#radar">The Radar</a><a href="#experiments">Experiments</a><a href="#manifesto">Manifesto</a><a href="https://x.com/BugNaR0k">@BugNaR0k ↗</a></nav>
 </header>
 <main id="main">
 <section class="hero" aria-labelledby="headline">
@@ -48,10 +50,78 @@
 <aside class="side-note" aria-label="Laboratory status"><p><span class="signal" aria-hidden="true"></span><b>LAB ONLINE</b></p><p>Editorial committee: one.</p><p>Corporate jargon: disabled.</p><p>Roadmap: curiosity.</p><figure class="mascot"><img src="assets/chibi.webp" width="96" height="129" alt="Bugnarok's original orange-eyed chibi, with headphones and a Celtic cloak."><figcaption class="speech">This seemed like a good idea at 3 AM.<small>CHIBI BUGNAROK / fictional aside</small></figcaption></figure></aside>
 </div>
 </section>
-<div class="strip"><span><strong>02</strong> Investigations</span><span>001 / 06 report languages</span><span>002 / 66 test executions</span><span>0 content treadmill</span></div>
+<div class="strip"><span><strong>02</strong> Investigations</span><span><strong>01</strong> Signal</span><span>001 / 06 report languages</span><span>002 / 66 test executions</span><span>0 content treadmill</span></div>
+<section id="the-radar" class="section radar" aria-labelledby="radar-title">
+<div class="section-head"><div><p class="eyebrow"><span class="signal" aria-hidden="true"></span>Signal desk / Independent observation</p><h2 id="radar-title">THE RADAR<span class="accent">.</span></h2></div><p class="side">Follow the signals. Explore the substance. No manufactured trends.</p></div>
+<div class="radar-console" data-radar>
+<nav class="radar-tabs" aria-label="Explore the editorial desk">
+<a id="tab-radar" href="#radar" data-tab><span>01 / On the radar</span><small>01 signal</small></a>
+<a id="tab-investigations" href="#investigations" data-tab><span>02 / Investigations</span><small>02 dossiers</small></a>
+<a id="tab-lab-notes" href="#lab-notes" data-tab><span>03 / Lab notes</span><small>Open questions</small></a>
+<a id="tab-archive" href="#archive" data-tab><span>04 / Archive</span><small>2026</small></a>
+</nav>
+<section id="radar" class="radar-panel" data-panel aria-labelledby="radar-panel-title">
+<h3 id="radar-panel-title" class="radar-panel-title">On the radar</h3>
+<div class="radar-filters" data-filters hidden role="group" aria-label="Filter signals">
+<button type="button" data-filter="all" aria-pressed="true">All <span>01</span></button>
+<button type="button" data-filter="engineering" aria-pressed="false">Engineering <span>01</span></button>
+<button type="button" data-filter="internet" aria-pressed="false">Internet &amp; society <span>00</span></button>
+<button type="button" data-filter="ai" aria-pressed="false">AI <span>00</span></button>
+</div>
+<article id="signal-001" class="radar-lead" data-category="engineering">
+<div class="radar-lead-main">
+<div class="radar-meta"><span class="radar-code">SIG-001 / ENGINEERING</span><time datetime="2026-12-13">13 DEC 2026</time></div>
+<h4>Discord is rewriting<br>the desktop<span class="accent">.</span></h4>
+<p class="radar-deck">Goodbye Electron. Hello Rust + GPUI?</p>
+<p>Project Phoenix is entering Nitro early access. Discord's Rust rewrite and GPUI's newly independent repository put native, GPU-rendered interfaces firmly on our radar.</p>
+<div class="radar-status"><span class="signal" aria-hidden="true"></span>NITRO EARLY ACCESS <span> / Not a general release</span></div>
+<div class="actions"><a class="btn primary" href="signals/001-discord-phoenix/">Read the signal <span aria-hidden="true">↗</span></a><a class="btn" href="#experiment-002">Related investigation / 002 <span aria-hidden="true">↓</span></a></div>
+</div>
+<figure class="radar-stack" aria-labelledby="stack-title">
+<figcaption id="stack-title">DESKTOP / ARCHITECTURE SHIFT</figcaption>
+<div class="radar-stack-block"><span>LEGACY CLIENT</span><strong>Electron</strong><small>Web-based desktop shell</small></div>
+<div class="radar-stack-arrow" aria-hidden="true">↓</div>
+<div class="radar-stack-block next"><span>PHOENIX / EARLY ACCESS</span><strong>Rust + GPUI</strong><small>Native GPU-rendered interface</small></div>
+<p>Conceptual sketch, not a benchmark. Architecture details: <a href="https://www.invenglobal.com/articles/28182/discord-cto-confirms-the-desktop-and-mobile-apps-are-being-rebuilt-in-rust">CTO reporting ↗</a>.</p>
+</figure>
+<div class="radar-source-line"><span>PRIMARY SOURCES</span><a href="https://support.discord.com/hc/en-us/articles/45653406599575-How-to-Try-Discord-Phoenix-with-Nitro-Early-Access">Discord / 10 Dec ↗</a><a href="https://zed.dev/blog/gpui-own-repository">Zed / 09 Dec ↗</a><span>RUST / GPUI / NATIVE UI</span></div>
+</article>
+<p class="radar-empty" data-empty hidden role="status">No signal filed here yet. We're not going to invent one.</p>
+</section>
+<section id="investigations" class="radar-panel" data-panel aria-labelledby="investigations-panel-title">
+<h3 id="investigations-panel-title" class="radar-panel-title">Investigations</h3>
+<div class="radar-filters" data-filters hidden role="group" aria-label="Filter investigations">
+<button type="button" data-filter="all" aria-pressed="true">All <span>02</span></button><button type="button" data-filter="internet" aria-pressed="false">Internet &amp; society <span>01</span></button><button type="button" data-filter="engineering" aria-pressed="false">Engineering <span>01</span></button>
+</div>
+<div class="radar-entries">
+<article class="radar-entry" data-category="internet"><p class="radar-code">INV-001 / INTERNET &amp; SOCIETY</p><h4>Internet Border Office.</h4><p>Broadcasting rights, DNS and digital freedom in Europe. The original evidence is available in six languages.</p><a class="btn" href="#experiment-001">Open dossier 001 <span aria-hidden="true">↓</span></a></article>
+<article class="radar-entry" data-category="engineering"><p class="radar-code">INV-002 / ENGINEERING</p><h4>Inside Zed.</h4><p>Two pinned revisions, a paired experimental protocol and a source-first exploration of a modern Rust editor.</p><a class="btn" href="#experiment-002">Open dossier 002 <span aria-hidden="true">↓</span></a></article>
+</div>
+<p class="radar-empty" data-empty hidden role="status">No investigation in this category.</p>
+</section>
+<section id="lab-notes" class="radar-panel" data-panel aria-labelledby="lab-panel-title">
+<h3 id="lab-panel-title" class="radar-panel-title">Lab notes</h3>
+<nav class="radar-subnav" aria-label="Lab note sections"><a href="#open-questions">Open questions ↓</a><a href="#published-protocols">Published protocols ↓</a></nav>
+<div class="radar-entries">
+<article id="open-questions" class="radar-entry"><p class="radar-code">OPEN RESEARCH QUESTION / 002</p><h4>What about the pixels?</h4><p>Graphical GPUI measurements remain open. The existing headless text-engine study does not measure graphics performance.</p><a class="btn" href="#experiment-002">Read the research boundary <span aria-hidden="true">↓</span></a></article>
+<article id="published-protocols" class="radar-entry"><p class="radar-code">PUBLISHED PROTOCOL / 002</p><h4>Measure, don't guess.</h4><p>The paired text-engine measurements and their reproduction protocol are public. No Discord performance results have been produced by EXPLORE.</p><a class="btn" href="https://github.com/bugnarokdev/inside-zed">Inspect the protocol <span aria-hidden="true">↗</span></a></article>
+</div>
+</section>
+<section id="archive" class="radar-panel" data-panel aria-labelledby="archive-panel-title">
+<h3 id="archive-panel-title" class="radar-panel-title">Archive</h3>
+<nav class="radar-subnav" aria-label="Archive years"><a href="#archive-2026">2026 ↓</a></nav>
+<ol id="archive-2026" class="radar-timeline">
+<li><time datetime="2026-12-13">13 DEC</time><div><span class="radar-code">SIG-001 / SIGNAL</span><a href="signals/001-discord-phoenix/">Discord Phoenix / Rust + GPUI ↗</a></div></li>
+<li><time datetime="2026-12-12">12 DEC</time><div><span class="radar-code">INV-002 / SECOND EDITION</span><a href="https://bugnarokdev.github.io/inside-zed/measurements.html#second-edition">Inside Zed / paired measurements ↗</a></div></li>
+<li><time datetime="2026-12-10">10 DEC</time><div><span class="radar-code">INV-001 / DOCUMENTARY EDITION</span><a href="#experiment-001">Internet Border Office ↓</a></div></li>
+</ol>
+</section>
+<div class="radar-footer"><span>INDEPENDENT SIGNALS / NOT A LIVE NEWS FEED</span><span>Sources first. Curiosity second to none.</span></div>
+</div>
+</section>
 <section id="experiments" class="section" aria-labelledby="experiments-title">
 <div class="section-head"><div><p class="eyebrow">The experiment log / 001–002</p><h2 id="experiments-title">Curiosity in progress.</h2></div><p class="side">Different subjects. Same obsession: follow the evidence.</p></div>
-<div class="feature">
+<div id="experiment-001" class="feature">
 <div class="feature-top">
 <div><p class="eyebrow">001 / Internet Border Office</p><h2>One Internet.<br><span class="accent">Different borders.</span></h2><p class="description">Two perspectives on sports broadcasting rights, DNS and digital freedom in Europe. The original investigation stays exactly where it was. This is simply another door into the evidence, with a little less institutional seriousness.</p></div>
 <figure class="diagram">
@@ -119,7 +189,7 @@
 <section class="closing" aria-labelledby="closing-title">
 <p class="eyebrow">Independent lab / No manufactured sequels.</p>
 <h2 id="closing-title">The next question is out there.</h2>
-<p>Two investigations, two very different worlds. The evidence stays accessible, the research stays independent, and curiosity decides what happens next.</p>
+<p>Investigations, signals and open questions. The evidence stays accessible, the research stays independent, and curiosity decides what happens next.</p>
 <p class="joke">Apparently, reading source code counts as a hobby.</p>
 <div class="actions"><a class="btn" href="https://twitter.com/intent/tweet?text=EXPLORE.%20Serious%20research.%20Unserious%20interfaces.%0AAn%20independent%20playground%20for%20the%20curious.%0AMade%20in%20Bugnarok.%20%40BugNaR0k&amp;url=https%3A%2F%2Fbugnarokdev.github.io%2Fexplore%2F" target="_blank" rel="noopener noreferrer">Share EXPLORE on X ↗</a><a class="btn" href="#experiments">Explore the investigations ↗</a></div>
 </section>
