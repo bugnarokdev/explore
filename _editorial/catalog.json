@@ -138,7 +138,18 @@
         ],
         "subtitle": "RUST / GPUI / NATIVE UI",
         "motif": "signal"
-      }
+      },
+      "feature_sources": [
+        {
+          "number": 3,
+          "label": "Discord / 10 Dec"
+        },
+        {
+          "number": 2,
+          "label": "Zed / 09 Dec"
+        }
+      ],
+      "feature_architecture_source": 6
     },
     {
       "id": "INV-001",
