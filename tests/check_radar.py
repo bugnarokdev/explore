@@ -145,6 +145,10 @@ try:
             page.locator(".search-record:visible h2 a").click()
             expect(page).to_have_url(url + "investigations/001-internet-border-office/")
             expect(page.locator(".publication-tools a[download]")).to_be_visible()
+            with page.expect_download() as downloaded:
+                page.locator(".publication-tools a[download]").click()
+            assert downloaded.value.suggested_filename == "inv-001.md"
+            assert downloaded.value.path().read_text(encoding="utf-8").startswith("# Internet Border Office.")
             page.get_by_role("navigation", name="Chronological publication navigation").get_by_role("link").click()
             expect(page).to_have_url(url + "investigations/002-inside-zed/")
             page.goto(url + "sources/")
@@ -163,8 +167,13 @@ try:
             page.locator('.network-node[data-node-id="topic:gpui"]').click()
             expect(page.locator("#network-focus")).to_have_value("topic:gpui")
             assert page.locator("main").evaluate("(el) => el.scrollWidth <= el.clientWidth + 2"), f"Network overflow at {width}px"
-            page.goto(url + "404.html")
+            # Emulate the custom Pages 404 at a nested missing path.
+            missing = url + "missing/nested/page/"
+            page.route(missing, lambda route: route.fulfill(status=404, content_type="text/html; charset=utf-8",
+                       body=(ROOT / "404.html").read_text(encoding="utf-8")))
+            assert page.goto(missing).status == 404
             expect(page.get_by_role("heading", level=1)).to_contain_text("Lost in the lab")
+            assert page.locator(".error-layout img").evaluate("(el) => el.complete && el.naturalWidth > 0")
             page.get_by_role("navigation", name="Recovery links").get_by_role("link", name="Search").click()
             expect(page).to_have_url(url + "search/")
             assert not errors, errors

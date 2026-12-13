@@ -19,7 +19,7 @@
 .search-controls :focus-visible,.network-console :focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 #search-status,#network-status{font:.76rem/1.5 var(--mono);color:var(--muted);margin:6px 0 12px}
 .search-record[hidden],.search-controls[hidden],.network-console[hidden],#search-empty[hidden]{display:none!important}
-.network-viewport{width:100%;overflow:auto;background:var(--bg);border:1px solid var(--line);margin:15px 0 20px}
+.network-viewport{width:100%;max-width:100%;min-width:0;overflow:auto;background:var(--bg);border:1px solid var(--line);margin:15px 0 20px}
 .network-viewport svg{display:block;width:100%;min-width:480px;height:auto}
 .network-edge{stroke:#827a71;stroke-width:1.5;stroke-dasharray:3 4}
 .network-edge.edge-related{stroke:var(--orange);stroke-width:2;stroke-dasharray:none}

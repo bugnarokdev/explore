@@ -92,4 +92,4 @@ No backend, framework, telemetry, browser storage or external assets were added.
 
 ## Deployment
 
-Enable GitHub Pages from `main`, root folder (`/`). Intended URL: https://bugnarokdev.github.io/explore/
+Enable GitHub Pages from `main`, root folder (`/`). The committed `.nojekyll` marker serves generated files as-is, including downloadable Markdown. All source material in this public repository is public; do not put credentials, private notes or unpublished work in the deployment tree. Intended URL: https://bugnarokdev.github.io/explore/

@@ -240,12 +240,9 @@ class EditorialChecks(unittest.TestCase):
             html = (ROOT / path).read_text(encoding="utf-8")
             self.assertNotIn(chr(0x2014), html, path)
             self.assertLess(len(html.encode("utf-8")), 150000, path)
-            for link in self.docs[path].links:
-                if link.startswith(("http://", "https://")):
-                    continue
-                # External executable resources are checked separately in the browser.
         for path in ["search/index.html", "network/index.html"]:
             self.assertIn("../assets/knowledge.js", self.docs[path].links)
+        self.assertTrue((ROOT / ".nojekyll").is_file(), "Raw Markdown exports require a static Pages deployment")
 
     def test_topic_membership(self):
         for tag in {t for p in PUBS for t in p["tags"]}:
