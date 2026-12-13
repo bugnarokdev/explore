@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discord Phoenix / Rust + GPUI | THE RADAR. | EXPLORE.</title>
+<meta name="description" content="SIG-001: Discord Phoenix enters early access as Zed's GPUI gets its own repository. An independent, sourced engineering signal.">
+<meta name="theme-color" content="#131313">
+<meta name="author" content="BugNaR0k">
+<link rel="canonical" href="https://bugnarokdev.github.io/explore/signals/001-discord-phoenix/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Discord is rewriting the desktop. | THE RADAR.">
+<meta property="og:description" content="Discord Phoenix, Rust and GPUI: two engineering developments, one independent signal.">
+<meta property="og:url" content="https://bugnarokdev.github.io/explore/signals/001-discord-phoenix/">
+<meta property="article:published_time" content="2026-12-13">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@BugNaR0k">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23131313'/%3E%3Cpath d='M13 14h31v8H22v6h18v8H22v6h22v8H13z' fill='%23f4f1e9'/%3E%3Crect x='47' y='42' width='8' height='8' fill='%23ff8d48'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#131313;--paper:#1b1b19;--fg:#f4f1e9;--muted:#b7b3ad;--orange:#ff8d48;--line:#44413e;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-underline-offset:.25em}a:hover{color:var(--orange)}a:focus-visible{outline:3px solid var(--orange);outline-offset:4px}.shell{max-width:1000px;padding-inline:clamp(20px,5vw,62px);margin:auto}.skip{position:absolute;top:-150px;left:1rem;background:var(--orange);color:var(--bg);z-index:10;padding:10px}.skip:focus{top:12px}.top{min-height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-block:16px}.mark{font:850 1.15rem/1 system-ui,sans-serif;letter-spacing:-.06em;text-decoration:none}.accent,.mark span{color:var(--orange)}.nav{display:flex;flex-wrap:wrap;gap:16px;font:.76rem var(--mono)}.nav a{color:var(--muted);text-decoration:none}h1,h2,h3,p{margin:0}.hero{padding-block:clamp(44px,9vw,95px) 28px}.eyebrow{font:650 .72rem/1.6 var(--mono);letter-spacing:.09em;color:var(--orange);text-transform:uppercase;margin-bottom:20px}.hero h1{font:850 clamp(2.7rem,8vw,6.1rem)/.98 system-ui,sans-serif;letter-spacing:-.075em;max-width:13ch;overflow-wrap:anywhere}.deck{font:650 clamp(1.2rem,3vw,1.8rem)/1.3 system-ui,sans-serif;margin:20px 0;color:var(--fg)}.meta{border-block:1px solid var(--line);padding:13px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font:.74rem/1.6 var(--mono);color:var(--muted)}.meta strong{color:var(--orange)}.body{max-width:72ch;margin:auto;padding-block:36px 64px}.body h2{font:760 clamp(1.7rem,4vw,2.5rem)/1.1 system-ui,sans-serif;letter-spacing:-.045em;margin:36px 0 14px}.body p{margin-bottom:16px;color:var(--muted)}.body p strong{color:var(--fg)}.body a{color:var(--fg);overflow-wrap:anywhere}.body a:hover{color:var(--orange)}.timeline{list-style:none;padding:0;margin:20px 0;border-top:1px solid var(--line)}.timeline li{display:grid;grid-template-columns:minmax(72px,.24fr) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}.timeline time{color:var(--orange);font:650 .78rem/1.6 var(--mono)}.timeline span{color:var(--muted)}.boundary,.related{border:1px solid var(--line);background:var(--paper);padding:clamp(18px,4vw,30px);margin:24px 0}.boundary h2,.related h2{margin:0 0 12px;font-size:1.55rem}.boundary p:last-child,.related p:last-child{margin-bottom:0}.sources{padding-left:1.25rem;color:var(--muted)}.sources li{padding:6px 0}.sources small{display:block;color:var(--muted)}.footer{border-top:1px solid var(--line);padding:26px 0 38px;color:var(--muted);font:.73rem/1.7 var(--mono)}.footer a{color:var(--fg)}.footer b{color:var(--orange)}.btn{display:inline-flex;min-height:44px;align-items:center;padding:11px 15px;border:1px solid var(--orange);color:var(--fg);font-weight:650;text-decoration:none;margin-top:8px}.btn:hover{color:var(--orange)}
+</style>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="shell">
+<header class="top"><a class="mark" href="../../">EXPLORE<span>.</span></a><nav class="nav" aria-label="Main navigation"><a href="../../#radar">THE RADAR ↗</a><a href="../../#experiment-002">Inside Zed ↗</a></nav></header>
+<main id="main">
+<header class="hero"><p class="eyebrow">THE RADAR. / SIG-001 / ENGINEERING</p><h1>Discord is rewriting the desktop<span class="accent">.</span></h1><p class="deck">Goodbye Electron. Hello Rust + GPUI?</p></header>
+<div class="meta"><span>Filed and checked <time datetime="2026-12-13">13 December 2026</time></span><strong>NITRO EARLY ACCESS / Not general release</strong></div>
+<article class="body">
+<p>Two developments in the same week deserve a closer look: Discord is beginning to test its Rust-based client with Nitro subscribers, while Zed's GPU-rendered UI framework, GPUI, has moved into an independent repository.</p>
+<h2>What actually happened.</h2>
+<ol class="timeline">
+<li><time datetime="2026-11-07">07 NOV</time><span>Discord's official Project Phoenix video describes a Rust rewrite that will remove Electron and React Native from the respective desktop and mobile stacks. <a href="#source-1">[1]</a></span></li>
+<li><time datetime="2026-12-09">09 DEC</time><span>Zed announces a separate GPUI repository, Apache-2.0 licensing, dedicated documentation and a new crates.io release. <a href="#source-2">[2]</a></span></li>
+<li><time datetime="2026-12-10">10 DEC</time><span>Discord announces the Nitro early-access rollout and publishes instructions for switching to Phoenix. <a href="#source-3">[3]</a> <a href="#source-4">[4]</a></span></li>
+</ol>
+<p>Discord's support documentation lists Windows, macOS, Linux, iOS and Android for Nitro early access, not Nitro Basic or the browser client. The transition is progressive, the old client remains selectable, and a free general rollout is intended once the new client is ready. <a href="#source-3">[3]</a></p>
+<h2>Why GPUI matters.</h2>
+<p>GPUI originated in Zed as a Rust UI framework that renders through the GPU. Its move to a separately maintained repository makes it easier for other projects to adopt and contribute to it. <a href="#source-2">[2]</a> <a href="#source-5">[5]</a></p>
+<p>Reporting on Discord CTO Stanislav Vishnevskiy's November statements identifies GPUI as the desktop framework, with Discord-specific patches. This is a more specific architecture claim than the Rust rewrite itself; see the attributed reporting rather than treating it as an inference from the Zed announcement. <a href="#source-6">[6]</a></p>
+<p><strong>Our editorial reading:</strong> two substantial projects developing or adopting this approach make native Rust UI an engineering direction worth following. They do not prove Electron is obsolete, nor that Rust alone guarantees speed.</p>
+<div class="boundary"><p class="eyebrow">Evidence boundary</p><h2>Claims are not measurements.</h2><p>Discord reports faster startup and reduced resource use. EXPLORE has not benchmarked Phoenix, and we have not independently measured its memory, CPU or graphical performance. We make no numerical speedup claims here.</p><p>Useful next questions include idle and active memory, latency, frame pacing, accessibility and platform parity under comparable workloads.</p></div>
+<div class="related"><p class="eyebrow">Related investigation / INV-002</p><h2>Inside Zed.</h2><p>Our independent study compares two pinned revisions of Zed's text engine. Its headless experiments do not establish graphical GPUI performance or validate Discord's performance claims. The graphical investigation remains open.</p><a class="btn" href="../../#experiment-002">Explore the related dossier ↗</a></div>
+<h2>Sources &amp; verification.</h2>
+<ol class="sources">
+<li id="source-1"><a href="https://www.youtube.com/watch?v=y1PDr15raAA">Discord — Rebuilding Discord in Rust / Project Phoenix</a><small>Official announcement video · 7 November 2026.</small></li>
+<li id="source-2"><a href="https://zed.dev/blog/gpui-own-repository">Zed — GPUI Has Its Own Repository</a><small>Primary maintainer announcement · 9 December 2026.</small></li>
+<li id="source-3"><a href="https://support.discord.com/hc/en-us/articles/45653406599575-How-to-Try-Discord-Phoenix-with-Nitro-Early-Access">Discord Support — How to Try Discord Phoenix with Nitro Early Access</a><small>Primary rollout documentation · updated 10 December 2026; checked 13 December 2026.</small></li>
+<li id="source-4"><a href="https://www.youtube.com/watch?v=MFZjSrTWq9g">Discord — We rewrote Discord in Rust / Nitro Early Access</a><small>Official rollout video · 10 December 2026.</small></li>
+<li id="source-5"><a href="https://gpui.rs/">GPUI — official framework website</a><small>Project documentation · checked 13 December 2026.</small></li>
+<li id="source-6"><a href="https://www.invenglobal.com/articles/28182/discord-cto-confirms-the-desktop-and-mobile-apps-are-being-rebuilt-in-rust">Inven Global — Discord CTO confirms the desktop and mobile apps are being rebuilt in Rust</a><small>Secondary reporting of the CTO's architecture statements · 4 November 2026. The linked original X post was not independently accessible during verification.</small></li>
+</ol>
+<p class="eyebrow" style="margin-top:28px">Independent signal. No affiliation with Discord or Zed.</p>
+<a class="btn" href="../../#signal-001">← Back to THE RADAR.</a>
+</article>
+</main><footer class="footer"><b>MADE IN BUGNAROK.</b><br>© 2026 <a href="https://x.com/BugNaR0k">@BugNaR0k</a> / <a href="https://github.com/bugnarokdev/explore">Source code ↗</a></footer>
+</div></body></html>

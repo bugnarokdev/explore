@@ -21,9 +21,18 @@ An independent, bilingual longitudinal study of Zed's Rust engine. Compares the 
 
 The historical Inside Zed pages and Experiment 001 remain unchanged and independently accessible.
 
+## THE RADAR / Signals
+
+A dated editorial desk with four sections: On the radar, Investigations, Lab notes and Archive. The first signal covers Discord Phoenix and GPUI: [SIG-001](https://bugnarokdev.github.io/explore/signals/001-discord-phoenix/). Official and attributed sources are linked, and early access is distinguished from general release. No independent Discord performance measurements are claimed.
+
+The full investigation sections and previous fragment URLs remain intact. Navigation and filters are progressively enhanced with a small local script. Without JavaScript, all editorial panels remain visible and navigable; filter controls are hidden. Keyboard support follows the tab pattern (Left/Right, Home/End, Enter/Space). Signals have stable standalone URLs.
+
 ## Structure
 
-- `index.html`: static responsive landing, semantic HTML and local styles, no JavaScript required.
+- `index.html`: static responsive landing, semantic HTML and local styles, no JavaScript required to read content.
+- `assets/radar.css`, `assets/radar.js`: responsive, accessible editorial navigation; no runtime dependencies.
+- `signals/001-discord-phoenix/index.html`: independently linkable, sourced first signal.
+- `tests/check_radar.py`: Chromium interaction and no-JavaScript regression checks.
 - `assets/chibi.webp`: small cropped portrait from the author's original Chibi Bugnarok reference sheet.
 - `sitemap.xml`: canonical URL of the landing.
 
