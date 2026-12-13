@@ -1,0 +1,460 @@
+{
+  "version": 1,
+  "defaultId": "topic:gpui",
+  "nodes": [
+    {
+      "id": "SIG-001",
+      "kind": "publication",
+      "label": "SIG-001",
+      "title": "Discord is rewriting the desktop.",
+      "href": "../signals/001-discord-phoenix/",
+      "description": "Project Phoenix is entering Nitro early access. Discord's Rust rewrite and GPUI's newly independent repository put native, GPU-rendered interfaces firmly on our radar."
+    },
+    {
+      "id": "INV-002",
+      "kind": "publication",
+      "label": "INV-002",
+      "title": "Inside Zed.",
+      "href": "../investigations/002-inside-zed/",
+      "description": "Two pinned revisions, a paired experimental protocol and a source-first exploration of a modern Rust editor."
+    },
+    {
+      "id": "INV-001",
+      "kind": "publication",
+      "label": "INV-001",
+      "title": "Internet Border Office.",
+      "href": "../investigations/001-internet-border-office/",
+      "description": "Broadcasting rights, DNS and digital freedom in Europe. The original evidence is available in six languages."
+    },
+    {
+      "id": "topic:broadcasting",
+      "kind": "topic",
+      "label": "Broadcasting rights",
+      "title": "Broadcasting rights",
+      "href": "../topics/broadcasting/",
+      "description": "Economics and enforcement of sports broadcasting rights."
+    },
+    {
+      "id": "topic:digital-rights",
+      "kind": "topic",
+      "label": "Digital rights",
+      "title": "Digital rights",
+      "href": "../topics/digital-rights/",
+      "description": "Digital freedom and territorial enforcement."
+    },
+    {
+      "id": "topic:discord",
+      "kind": "topic",
+      "label": "Discord",
+      "title": "Discord",
+      "href": "../topics/discord/",
+      "description": "Engineering developments in the Discord client."
+    },
+    {
+      "id": "topic:dns",
+      "kind": "topic",
+      "label": "DNS",
+      "title": "DNS",
+      "href": "../topics/dns/",
+      "description": "Naming infrastructure, resolvers and Internet access."
+    },
+    {
+      "id": "topic:electron",
+      "kind": "topic",
+      "label": "Electron",
+      "title": "Electron",
+      "href": "../topics/electron/",
+      "description": "Web-based desktop application architecture and alternatives."
+    },
+    {
+      "id": "topic:europe",
+      "kind": "topic",
+      "label": "Europe",
+      "title": "Europe",
+      "href": "../topics/europe/",
+      "description": "European digital society and infrastructure."
+    },
+    {
+      "id": "topic:gpui",
+      "kind": "topic",
+      "label": "GPUI",
+      "title": "GPUI",
+      "href": "../topics/gpui/",
+      "description": "GPU-rendered interfaces and the framework originating in Zed."
+    },
+    {
+      "id": "topic:native-ui",
+      "kind": "topic",
+      "label": "Native UI",
+      "title": "Native UI",
+      "href": "../topics/native-ui/",
+      "description": "Desktop architectures and graphical interfaces."
+    },
+    {
+      "id": "topic:performance",
+      "kind": "topic",
+      "label": "Performance",
+      "title": "Performance",
+      "href": "../topics/performance/",
+      "description": "Measurement, reproducibility and the limits of performance claims."
+    },
+    {
+      "id": "topic:rust",
+      "kind": "topic",
+      "label": "Rust",
+      "title": "Rust",
+      "href": "../topics/rust/",
+      "description": "Systems engineering and native applications."
+    },
+    {
+      "id": "topic:zed",
+      "kind": "topic",
+      "label": "Zed",
+      "title": "Zed",
+      "href": "../topics/zed/",
+      "description": "Independent research and developments around the Zed editor."
+    },
+    {
+      "id": "ref-f4e2a0cb",
+      "kind": "source",
+      "label": "bugnarokdev.github.io",
+      "title": "Inside Zed: full study",
+      "href": "../sources/#ref-f4e2a0cb",
+      "description": "Research edition"
+    },
+    {
+      "id": "ref-e78cf8f5",
+      "kind": "source",
+      "label": "bugnarokdev.github.io",
+      "title": "Inside Zed: second edition",
+      "href": "../sources/#ref-e78cf8f5",
+      "description": "Research edition"
+    },
+    {
+      "id": "ref-52b6638c",
+      "kind": "source",
+      "label": "bugnarokdev.github.io",
+      "title": "Internet Border Office: French documentary edition",
+      "href": "../sources/#ref-52b6638c",
+      "description": "Research edition"
+    },
+    {
+      "id": "ref-1515fd58",
+      "kind": "source",
+      "label": "bugnarokdev.github.io",
+      "title": "Internet Border Office: German documentary edition",
+      "href": "../sources/#ref-1515fd58",
+      "description": "Research edition"
+    },
+    {
+      "id": "ref-2142bab0",
+      "kind": "source",
+      "label": "bugnarokdev.github.io",
+      "title": "Internet Border Office: English documentary edition",
+      "href": "../sources/#ref-2142bab0",
+      "description": "Research edition"
+    },
+    {
+      "id": "ref-0171e685",
+      "kind": "source",
+      "label": "bugnarokdev.github.io",
+      "title": "Internet Border Office: Spanish documentary edition",
+      "href": "../sources/#ref-0171e685",
+      "description": "Research edition"
+    },
+    {
+      "id": "ref-ece7325a",
+      "kind": "source",
+      "label": "bugnarokdev.github.io",
+      "title": "Internet Border Office: Italian documentary edition",
+      "href": "../sources/#ref-ece7325a",
+      "description": "Research edition"
+    },
+    {
+      "id": "ref-270d03a3",
+      "kind": "source",
+      "label": "bugnarokdev.github.io",
+      "title": "Internet Border Office: Dutch documentary edition",
+      "href": "../sources/#ref-270d03a3",
+      "description": "Research edition"
+    },
+    {
+      "id": "ref-1896eb28",
+      "kind": "source",
+      "label": "github.com",
+      "title": "Inside Zed: research repository",
+      "href": "../sources/#ref-1896eb28",
+      "description": "Research repository"
+    },
+    {
+      "id": "ref-3487fb9c",
+      "kind": "source",
+      "label": "github.com",
+      "title": "Inside Zed: raw measurement run",
+      "href": "../sources/#ref-3487fb9c",
+      "description": "Raw measurement run"
+    },
+    {
+      "id": "ref-753e4bfe",
+      "kind": "source",
+      "label": "github.com",
+      "title": "Inside Zed: French report",
+      "href": "../sources/#ref-753e4bfe",
+      "description": "Research report"
+    },
+    {
+      "id": "ref-67806efe",
+      "kind": "source",
+      "label": "github.com",
+      "title": "Inside Zed: English report",
+      "href": "../sources/#ref-67806efe",
+      "description": "Research report"
+    },
+    {
+      "id": "ref-b46f26cd",
+      "kind": "source",
+      "label": "gpui.rs",
+      "title": "GPUI: official framework website",
+      "href": "../sources/#ref-b46f26cd",
+      "description": "Project documentation"
+    },
+    {
+      "id": "ref-7c51728e",
+      "kind": "source",
+      "label": "support.discord.com",
+      "title": "Discord Support: How to Try Discord Phoenix with Nitro Early Access",
+      "href": "../sources/#ref-7c51728e",
+      "description": "Rollout documentation"
+    },
+    {
+      "id": "ref-edbf7b84",
+      "kind": "source",
+      "label": "www.invenglobal.com",
+      "title": "Inven Global: Discord CTO confirms the desktop and mobile apps are being rebuilt in Rust",
+      "href": "../sources/#ref-edbf7b84",
+      "description": "Attributed reporting"
+    },
+    {
+      "id": "ref-e9edad4e",
+      "kind": "source",
+      "label": "www.reddit.com",
+      "title": "Discord staff reply: Linux rollout clarification",
+      "href": "../sources/#ref-e9edad4e",
+      "description": "Attributed staff reply"
+    },
+    {
+      "id": "ref-c237120f",
+      "kind": "source",
+      "label": "www.youtube.com",
+      "title": "Discord: We rewrote Discord in Rust / Nitro Early Access",
+      "href": "../sources/#ref-c237120f",
+      "description": "Official announcement"
+    },
+    {
+      "id": "ref-1f050ccc",
+      "kind": "source",
+      "label": "www.youtube.com",
+      "title": "Discord: Rebuilding Discord in Rust / Project Phoenix",
+      "href": "../sources/#ref-1f050ccc",
+      "description": "Official announcement"
+    },
+    {
+      "id": "ref-7f51264c",
+      "kind": "source",
+      "label": "x.com",
+      "title": "Internet à quel prix ?",
+      "href": "../sources/#ref-7f51264c",
+      "description": "Original article"
+    },
+    {
+      "id": "ref-2891f99d",
+      "kind": "source",
+      "label": "zed.dev",
+      "title": "Zed: GPUI Has Its Own Repository",
+      "href": "../sources/#ref-2891f99d",
+      "description": "Maintainer announcement"
+    }
+  ],
+  "edges": [
+    {
+      "a": "SIG-001",
+      "b": "topic:rust",
+      "type": "topic"
+    },
+    {
+      "a": "SIG-001",
+      "b": "topic:gpui",
+      "type": "topic"
+    },
+    {
+      "a": "SIG-001",
+      "b": "topic:native-ui",
+      "type": "topic"
+    },
+    {
+      "a": "SIG-001",
+      "b": "topic:electron",
+      "type": "topic"
+    },
+    {
+      "a": "SIG-001",
+      "b": "topic:discord",
+      "type": "topic"
+    },
+    {
+      "a": "SIG-001",
+      "b": "topic:zed",
+      "type": "topic"
+    },
+    {
+      "a": "SIG-001",
+      "b": "INV-002",
+      "type": "related"
+    },
+    {
+      "a": "SIG-001",
+      "b": "ref-1f050ccc",
+      "type": "source"
+    },
+    {
+      "a": "SIG-001",
+      "b": "ref-2891f99d",
+      "type": "source"
+    },
+    {
+      "a": "SIG-001",
+      "b": "ref-7c51728e",
+      "type": "source"
+    },
+    {
+      "a": "SIG-001",
+      "b": "ref-c237120f",
+      "type": "source"
+    },
+    {
+      "a": "SIG-001",
+      "b": "ref-b46f26cd",
+      "type": "source"
+    },
+    {
+      "a": "SIG-001",
+      "b": "ref-edbf7b84",
+      "type": "source"
+    },
+    {
+      "a": "SIG-001",
+      "b": "ref-e9edad4e",
+      "type": "source"
+    },
+    {
+      "a": "INV-002",
+      "b": "topic:rust",
+      "type": "topic"
+    },
+    {
+      "a": "INV-002",
+      "b": "topic:gpui",
+      "type": "topic"
+    },
+    {
+      "a": "INV-002",
+      "b": "topic:native-ui",
+      "type": "topic"
+    },
+    {
+      "a": "INV-002",
+      "b": "topic:zed",
+      "type": "topic"
+    },
+    {
+      "a": "INV-002",
+      "b": "topic:performance",
+      "type": "topic"
+    },
+    {
+      "a": "INV-002",
+      "b": "ref-e78cf8f5",
+      "type": "source"
+    },
+    {
+      "a": "INV-002",
+      "b": "ref-f4e2a0cb",
+      "type": "source"
+    },
+    {
+      "a": "INV-002",
+      "b": "ref-1896eb28",
+      "type": "source"
+    },
+    {
+      "a": "INV-002",
+      "b": "ref-3487fb9c",
+      "type": "source"
+    },
+    {
+      "a": "INV-002",
+      "b": "ref-67806efe",
+      "type": "source"
+    },
+    {
+      "a": "INV-002",
+      "b": "ref-753e4bfe",
+      "type": "source"
+    },
+    {
+      "a": "INV-001",
+      "b": "topic:dns",
+      "type": "topic"
+    },
+    {
+      "a": "INV-001",
+      "b": "topic:digital-rights",
+      "type": "topic"
+    },
+    {
+      "a": "INV-001",
+      "b": "topic:broadcasting",
+      "type": "topic"
+    },
+    {
+      "a": "INV-001",
+      "b": "topic:europe",
+      "type": "topic"
+    },
+    {
+      "a": "INV-001",
+      "b": "ref-52b6638c",
+      "type": "source"
+    },
+    {
+      "a": "INV-001",
+      "b": "ref-2142bab0",
+      "type": "source"
+    },
+    {
+      "a": "INV-001",
+      "b": "ref-270d03a3",
+      "type": "source"
+    },
+    {
+      "a": "INV-001",
+      "b": "ref-1515fd58",
+      "type": "source"
+    },
+    {
+      "a": "INV-001",
+      "b": "ref-ece7325a",
+      "type": "source"
+    },
+    {
+      "a": "INV-001",
+      "b": "ref-0171e685",
+      "type": "source"
+    },
+    {
+      "a": "INV-001",
+      "b": "ref-7f51264c",
+      "type": "source"
+    }
+  ]
+}
