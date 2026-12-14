@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "defaultId": "topic:gpui",
+  "defaultId": "SIG-002",
   "nodes": [
     {
       "id": "SIG-002",
@@ -337,6 +337,11 @@
     {
       "a": "SIG-002",
       "b": "topic:cybersecurity",
+      "type": "topic"
+    },
+    {
+      "a": "SIG-002",
+      "b": "topic:performance",
       "type": "topic"
     },
     {
