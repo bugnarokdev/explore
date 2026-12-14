@@ -382,7 +382,14 @@
         ],
         "subtitle": "AI / CYBERSECURITY / MISSION DRIFT",
         "motif": "signal"
-      }
+      },
+      "feature_template": "_editorial/templates/agents-games-card.html",
+      "feature_sources": [
+        {
+          "number": 1,
+          "label": "Tracebit / Primary research"
+        }
+      ]
     }
   ]
 }

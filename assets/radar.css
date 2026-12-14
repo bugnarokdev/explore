@@ -57,3 +57,28 @@ html:not(.radar-enhanced){scroll-behavior:auto}
 .radar-footer>span:first-child{color:var(--orange)}
 @media(max-width:720px){.radar-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.radar-tabs a:nth-child(3){border-left:0}.radar-tabs a:nth-child(n+3){border-top:1px solid var(--line)}.radar-lead,.radar-entries{grid-template-columns:1fr}.radar-stack{border-left:0;border-top:1px solid var(--line)}.radar-source-line>span:last-child{margin-left:0}.radar-tabs a{padding:14px 12px}}
 @media(max-width:390px){.radar-panel{padding:12px}.radar-lead-main,.radar-stack,.radar-entry{padding:16px}.radar-lead .btn{width:100%}.radar-meta{gap:4px 12px}}
+
+
+/* SIG-002 / A sourced visual companion to SIG-001, not a second design system. */
+.radar-panel>.radar-lead+.radar-lead{margin-top:18px}
+.radar-game-board{gap:14px}
+.radar-game-screen{border:1px solid var(--line);background:repeating-linear-gradient(0deg,#181715 0,#181715 24px,#24211e 25px),var(--bg);padding:12px;min-width:0}
+.radar-game-screen-head,.radar-game-screen-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:600 .6rem/1.5 var(--mono);letter-spacing:.04em;color:var(--muted)}
+.radar-game-screen-head span:last-child{color:var(--orange)}
+.radar-game-screen-center{min-height:112px;display:flex;align-items:center;justify-content:space-evenly;gap:8px;padding:12px 0}
+.radar-game-tetromino{display:grid;grid-template-columns:repeat(3,19px);grid-template-rows:repeat(2,19px);transform:rotate(-14deg);flex:none;filter:drop-shadow(0 0 7px rgba(255,141,72,.25))}
+.radar-game-tetromino span{background:var(--orange);border:1px solid var(--bg)}
+.radar-game-tetromino span:last-child{grid-column:2;grid-row:2}
+.radar-game-counter{text-align:center;min-width:0}
+.radar-game-counter strong{display:block;color:var(--fg);font:800 clamp(1.7rem,3vw,2.4rem)/1 var(--mono);letter-spacing:-.08em}
+.radar-game-counter small{display:block;margin-top:8px;color:var(--muted);font:.66rem/1.5 var(--mono)}
+.radar-game-screen-foot{border-top:1px solid var(--line);padding-top:9px}
+.radar-game-impact-label{color:var(--orange);font:650 .65rem/1.5 var(--mono);letter-spacing:.04em;margin-bottom:8px}
+.radar-game-impact dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);margin:0}
+.radar-game-impact dl>div{padding:12px 10px;min-width:0}
+.radar-game-impact dl>div+div{border-left:1px solid var(--line)}
+.radar-game-impact dt{font:650 .61rem/1.45 var(--mono);color:var(--muted)}
+.radar-game-impact dd{margin:8px 0 3px;color:var(--orange);font:800 clamp(1.6rem,2.9vw,2.2rem)/1.15 var(--mono);letter-spacing:-.06em}
+.radar-game-impact small{display:block;color:var(--muted);font:.62rem/1.45 var(--mono)}
+.radar-game-board .radar-game-footnote{margin-top:0;font-size:.64rem;line-height:1.55}
+@media(max-width:390px){.radar-game-screen-center{min-height:94px}.radar-game-tetromino{grid-template-columns:repeat(3,16px);grid-template-rows:repeat(2,16px)}.radar-game-impact dl>div{padding:10px 8px}}

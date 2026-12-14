@@ -40,7 +40,12 @@ try:
             expect(page.locator("#tab-radar")).to_have_attribute("aria-selected", "true")
             expect(page.locator("#signal-001")).to_be_visible()
             if signal_count >= 2:
-                expect(page.locator("#signal-002")).to_be_visible()
+                expect(page.locator("#signal-002.radar-lead")).to_be_visible()
+            expect(page.locator("#signal-002 .radar-game-counter")).to_contain_text("4,003")
+            expect(page.locator("#signal-002 .radar-game-impact")).to_contain_text("139 ASSESSMENTS")
+            expect(page.locator("#signal-002 .radar-game-impact")).to_contain_text("21%")
+            expect(page.locator("#signal-002 .radar-game-impact")).to_contain_text("2.7")
+            assert page.locator("#signal-002").evaluate("(el) => el.scrollWidth <= el.clientWidth + 2"), f"SIG-002 overflow at {width}px"
             expect(page.locator("#investigations")).to_be_hidden()
             assert desk.evaluate("(el) => el.scrollWidth <= el.clientWidth + 2"), f"Radar overflow at {width}px"
             page.locator("#radar [data-filter=internet]").click()
@@ -203,6 +208,7 @@ try:
         assert page.goto(url).ok
         for anchor in ("radar", "investigations", "lab-notes", "archive", "signal-001", "signal-002", "experiment-001", "experiment-002"):
             expect(page.locator("#" + anchor)).to_be_visible()
+        expect(page.locator("#signal-002 .radar-game-board")).to_be_visible()
         expect(page.locator("#radar [data-filters]")).to_be_hidden()
         expect(page.locator("html")).to_have_css("scroll-behavior", "auto")
         page.locator("#tab-archive").click()
