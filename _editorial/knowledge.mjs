@@ -46,7 +46,7 @@ export function knowledgeExtras({data,pubs,sorted,byId,used,base,site,esc,put,ge
  put("network/index.html",topicPage("network/","Knowledge network.","Explore the connections between publications, technologies and the sources they reference.",graphBody,"../"));
  put("network/graph.json",JSON.stringify(graphData,null,2));
  const entries=[];
- for(const p of sorted)entries.push({kind:"publication",title:p.title,href:"../"+p.path,label:p.id+" / "+p.kind,text:p.summary,search:[p.id,p.title,p.deck||"",p.category,p.tags.map(t=>data.topics[t].name).join(" "),clean(main(out[p.path+"index.html"]))].join(" ")});
+ for(const p of sorted)entries.push({kind:"publication",title:p.title,href:"../"+p.path,label:p.id+" / "+p.kind,text:p.summary,search:[p.id,p.title,p.deck||"",p.category,p.tags.map(t=>data.topics[t].name).join(" "),p.source.endsWith(".md")?get(p.source):clean(main(get(p.source)))].join(" ")});
  for(const t of used)entries.push({kind:"topic",title:data.topics[t].name,href:"../topics/"+t+"/",label:"TOPIC",text:data.topics[t].description,search:pubs.filter(p=>p.tags.includes(t)).map(p=>p.id+" "+p.title).join(" ")});
  for(const s of sources)entries.push({kind:"source",title:s.refs[0].title,href:"../sources/#"+s.id,label:"SOURCE / "+s.host,text:s.refs[0].type,search:[s.url,...s.refs.map(r=>r.title+" "+r.note+" "+r.publication)].join(" ")});
  const results=entries.map(e=>`<article class="search-record" data-kind="${e.kind}" data-search-text="${esc(e.search)}"><p class="eyebrow">${esc(e.label)}</p><h2><a href="${esc(e.href)}">${esc(e.title)} ↗</a></h2><p>${esc(e.text)}</p></article>`).join("");
