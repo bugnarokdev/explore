@@ -136,7 +136,7 @@ class EditorialChecks(unittest.TestCase):
 
     def test_consistent_main_navigation(self):
         expected = [BASE + "#radar", BASE + "#investigations",
-                    BASE + "topics/", BASE + "search/", BASE + "#manifesto", "https://x.com/BugNaR0k"]
+                    BASE + "topics/", BASE + "network/", BASE + "search/", BASE + "#manifesto", "https://x.com/BugNaR0k"]
         for path, doc in self.docs.items():
             self.assertEqual(doc.main_nav_count, 1, path)
             self.assertEqual([urljoin(html_url(path), link)

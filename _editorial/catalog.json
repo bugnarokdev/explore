@@ -347,7 +347,8 @@
       "tags": [
         "ai",
         "ai-agents",
-        "cybersecurity"
+        "cybersecurity",
+        "performance"
       ],
       "related": [],
       "sources": [
@@ -373,6 +374,11 @@
           "version": "1.0",
           "date": "2026-12-14",
           "note": "First EXPLORE reading of Tracebit's December 2026 study. Primary-source figures and methodological boundaries documented; no independent EXPLORE measurements claimed."
+        },
+        {
+          "version": "1.1",
+          "date": "2026-12-14",
+          "note": "Connected the signal to the shared Performance measurement topic and made knowledge navigation discoverable. No technical relation to GPUI or Zed is asserted."
         }
       ],
       "card": {

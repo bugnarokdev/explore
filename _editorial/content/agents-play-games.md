@@ -47,6 +47,8 @@ A future, harmless local test could give agents the same bounded technical objec
 
 Such a protocol would require matched conditions, repeated runs, published prompts, explicit stopping rules and separate accounting for parallel work. It would test mission adherence, **not recreate an AWS intrusion**. This is a proposal for a separate experiment, **not a completed EXPLORE benchmark**.
 
+**Why Performance is also a topic here:** the measured outcomes are completed AWS objectives, assessment time and reported model spend, not a universal model speed ranking. The common thread with other EXPLORE measurements is methodology, not shared software, causes or results. [1](#source-1)
+
 ## The editorial takeaway.
 
 The remarkable failure is not that an agent can play a game. It is that, in some runs, **the lure was promoted into the mission**. Tracebit's data suggests that deception can change effort and confirmed outcomes in this controlled environment, but it does not make offensive AI harmless.

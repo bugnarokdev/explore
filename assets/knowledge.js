@@ -31,6 +31,11 @@
     };
     query.addEventListener("input", filter);
     kind.addEventListener("change", filter);
+    const params = new URLSearchParams(location.search);
+    const requestedQuery = params.get("q");
+    const requestedKind = params.get("kind");
+    if (requestedQuery) query.value = requestedQuery.slice(0, 200);
+    if (["all", "publication", "topic", "source"].includes(requestedKind)) kind.value = requestedKind;
     filter();
     search.hidden = false;
   }
@@ -115,6 +120,7 @@
     details.replaceChildren(title,desc,link,list);
   }
   focus.addEventListener("change",()=>setFocus(focus.value));
-  setFocus(nodes.has(data.defaultId)?data.defaultId:data.nodes[0].id);
+  const requestedFocus = new URLSearchParams(location.search).get("focus");
+  setFocus(nodes.has(requestedFocus)?requestedFocus:(nodes.has(data.defaultId)?data.defaultId:data.nodes[0].id));
   byId("network-controls").hidden=false;
 })();
