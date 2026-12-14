@@ -51,31 +51,47 @@ test("escape raw HTML in Markdown", () => {
   assert.ok(!html.includes("<script>alert(1)</script>"));
 });
 test("a new Markdown signal is indexed automatically", () => {
+  const catalog = JSON.parse(inputs[catalogPath]);
+  const nextNumber = Math.max(0, ...catalog.publications
+    .filter(p => p.kind === "signal")
+    .map(p => Number(p.id.split("-")[1]))) + 1;
+  const number = String(nextNumber).padStart(3, "0");
+  const fixtureId = `SIG-${number}`;
+  const fixturePath = `signals/${number}-test-signal/`;
+  const fixtureSource = "_editorial/content/test-signal.md";
+  const expectedSignalCount = catalog.publications.filter(p => p.kind === "signal").length + 1;
+  const expectedSourceCount = new Set(catalog.publications.flatMap(
+    p => (p.sources || []).map(source => source.url))).size;
+
   const extra = changed(c => {
-    const first = c.publications[0];
-    const p = {...first,id:"SIG-002",path:"signals/002-test-signal/",source:"_editorial/content/test-signal.md",title:"Test signal.",archive_title:"Test signal",tags:["rust"],related:[],card:{lines:["TEST","SIGNAL"],subtitle:"RUST / TEST",motif:"signal"}};
+    const first = c.publications.find(p => p.kind === "signal");
+    const p = {...first,id:fixtureId,path:fixturePath,source:fixtureSource,
+      title:"Test signal.",archive_title:"Test signal",tags:["rust"],related:[],
+      card:{lines:["TEST","SIGNAL"],subtitle:"RUST / TEST",motif:"signal"}};
     delete p.feature_template;
     delete p.feature_sources;
     delete p.feature_architecture_source;
     delete p.sections;
     c.publications.push(p);
   });
-  extra["_editorial/content/test-signal.md"] = "## Test section\n\nA synthetic test fixture. [1](#source-1)\n";
+  extra[fixtureSource] = "## Test section\\n\\nA synthetic test fixture. [1](#source-1)\\n";
   const result = editorialBuild(extra);
-  assert.ok(result["signals/002-test-signal/index.html"]);
-  assert.ok(result["assets/share/sig-002.png"] instanceof Uint8Array);
-  assert.ok(result["index.html"].includes("02 signals"));
-  assert.ok(result["index.html"].includes('id="signal-002"'));
+  assert.ok(result[fixturePath + "index.html"]);
+  assert.ok(result[`assets/share/${fixtureId.toLowerCase()}.png`] instanceof Uint8Array);
+  assert.ok(result["index.html"].includes(
+    `${String(expectedSignalCount).padStart(2, "0")} signals`));
+  assert.ok(result["index.html"].includes(`id="signal-${number}"`));
   for (const path of ["feed.xml","sitemap.xml","topics/rust/index.html"])
-    assert.ok(result[path].includes("signals/002-test-signal/"), path);
-  assert.ok(!result["topics/gpui/index.html"].includes("signals/002-test-signal/"));
+    assert.ok(result[path].includes(fixturePath), path);
+  assert.ok(!result["topics/gpui/index.html"].includes(fixturePath));
   assert.ok(result["search/index.html"].includes("Test signal."));
-  assert.ok(result["exports/sig-002.md"].includes("A synthetic test fixture."));
+  assert.ok(result[`exports/${fixtureId.toLowerCase()}.md`].includes(
+    "A synthetic test fixture."));
   const graph = JSON.parse(result["network/graph.json"]);
-  assert.ok(graph.nodes.some(n => n.id === "SIG-002"));
-  assert.ok(graph.edges.some(e => e.a === "SIG-002" && e.b === "topic:rust"));
-  assert.equal(graph.nodes.filter(n => n.kind === "source").length, 20);
-  assert.ok(result["sources/index.html"].includes("SIG-002 / Test signal."));
+  assert.ok(graph.nodes.some(n => n.id === fixtureId));
+  assert.ok(graph.edges.some(e => e.a === fixtureId && e.b === "topic:rust"));
+  assert.equal(graph.nodes.filter(n => n.kind === "source").length, expectedSourceCount);
+  assert.ok(result["sources/index.html"].includes(`${fixtureId} / Test signal.`));
 });
 
 test("reject source metadata that is not backed by a dossier link", () => {
