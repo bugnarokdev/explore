@@ -138,3 +138,22 @@ test("each publication is discoverable in all knowledge surfaces", () => {
   assert.ok(output["index.html"].includes("network/?focus=SIG-002"));
   assert.ok(output["network/index.html"].includes("publication-sig-002"));
 });
+
+test("featured Radar cards have two primary actions; relations stay in the dossier and graph", () => {
+  const built = editorialBuild(inputs);
+  const home = built["index.html"];
+  const first = home.match(/<article id="signal-001" class="radar-lead"[\s\S]*?<\/article>/)?.[0];
+  const second = home.match(/<article id="signal-002" class="radar-lead radar-lead--games"[\s\S]*?<\/article>/)?.[0];
+  assert.ok(first && second);
+  for (const card of [first, second]) {
+    const actions = card.match(/<div class="actions">([\s\S]*?)<\/div>/)?.[1];
+    assert.ok(actions);
+    assert.equal((actions.match(/class="btn/g) || []).length, 2);
+    assert.ok(!actions.includes("Related investigation"));
+  }
+  assert.ok(built["signals/001-discord-phoenix/index.html"].includes('href="../../investigations/002-inside-zed/"'));
+  const graph = JSON.parse(built["network/graph.json"]);
+  assert.ok(graph.edges.some(e => e.type === "related" &&
+    ((e.a === "SIG-001" && e.b === "INV-002") ||
+     (e.b === "SIG-001" && e.a === "INV-002"))));
+});
