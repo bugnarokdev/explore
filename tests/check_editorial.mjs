@@ -74,7 +74,7 @@ test("a new Markdown signal is indexed automatically", () => {
     delete p.sections;
     c.publications.push(p);
   });
-  extra[fixtureSource] = "## Test section\\n\\nA synthetic test fixture. [1](#source-1)\\n";
+  extra[fixtureSource] = "## Test section\n\nA synthetic test fixture. [1](#source-1)\n";
   const result = editorialBuild(extra);
   assert.ok(result[fixturePath + "index.html"]);
   assert.ok(result[`assets/share/${fixtureId.toLowerCase()}.png`] instanceof Uint8Array);
