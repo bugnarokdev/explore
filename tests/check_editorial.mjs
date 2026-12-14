@@ -99,3 +99,20 @@ test("reject source metadata that is not backed by a dossier link", () => {
     url:"https://example.org/unlinked",title:"Unlinked",type:"Research edition",note:"Fixture"
   }))), /Unlinked dossier source/);
 });
+
+test("both published signals have featured Radar presentations", () => {
+  const page = editorialBuild(inputs)["index.html"];
+  assert.ok(page.includes('<article id="signal-001" class="radar-lead"'));
+  assert.ok(page.includes('<article id="signal-002" class="radar-lead radar-lead--games" data-category="ai">'));
+  assert.ok(page.includes("TETRIS / SINGLE KIMI K3 RUN"));
+  assert.ok(page.includes("4,003"));
+  assert.ok(page.includes("IMPOSSIBLE NETHACK / 139 ASSESSMENTS"));
+  assert.ok(page.includes("−21%"));
+  assert.ok(page.includes("×2.7"));
+  assert.ok(page.includes('href="https://agentic.tracebit.com/agents-play-games/"'));
+});
+test("featured evidence references must exist in the catalog", () => {
+  assert.throws(() => editorialBuild(changed(c => {
+    c.publications.find(p => p.id === "SIG-002").feature_sources[0].number = 999;
+  })), /Invalid featured source/);
+});
