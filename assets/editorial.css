@@ -26,3 +26,7 @@
 .topic-card strong{font-size:1.15rem;color:var(--fg)}.topic-card span{font-size:.87rem;color:var(--muted)}.topic-card small{font:.72rem var(--mono);color:var(--orange);margin-top:auto}
 .topic-card:hover{border-color:var(--orange)}.topic-page .radar-entry h2{font-size:clamp(1.45rem,3vw,2.1rem);letter-spacing:-.04em}
 .body pre{padding:14px;overflow:auto;background:var(--paper);border:1px solid var(--line)}.body code{font-family:var(--mono)}
+
+/* Cross-publication discovery is metadata navigation, never an inferred relationship. */
+.knowledge-context-link{display:inline-flex;align-items:center;min-height:44px;font:650 .75rem/1.45 var(--mono);color:var(--muted);text-decoration:underline;text-underline-offset:.25em}
+.knowledge-context-link:hover,.knowledge-context-link:focus-visible{color:var(--orange)}

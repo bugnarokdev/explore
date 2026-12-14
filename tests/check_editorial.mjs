@@ -116,3 +116,25 @@ test("featured evidence references must exist in the catalog", () => {
     c.publications.find(p => p.id === "SIG-002").feature_sources[0].number = 999;
   })), /Invalid featured source/);
 });
+
+test("each publication is discoverable in all knowledge surfaces", () => {
+  const output = editorialBuild(inputs);
+  const c = JSON.parse(inputs[catalogPath]);
+  const graph = JSON.parse(output["network/graph.json"]);
+  assert.equal(graph.defaultId, c.publications.filter(p => p.kind === "signal").sort((a,b)=>b.date.localeCompare(a.date))[0].id);
+  for (const p of c.publications) {
+    const page = output[p.path + "index.html"];
+    assert.ok(page.includes('href="../../network/?focus=' + p.id + '"'), p.id + " graph link");
+    assert.ok(page.includes('href="../../search/?q=' + p.id + '&amp;kind=publication"'), p.id + " search link");
+    assert.ok(output["search/index.html"].includes(p.id), p.id + " searchable");
+    assert.ok(graph.nodes.some(node => node.id === p.id), p.id + " network node");
+    assert.ok(output["feed.xml"].includes(p.path), p.id + " feed");
+    assert.ok(output["sitemap.xml"].includes(p.path), p.id + " sitemap");
+    for (const t of p.tags) assert.ok(output["topics/" + t + "/index.html"].includes(p.path), p.id + " topic " + t);
+  }
+  assert.ok(graph.edges.some(e => e.a === "SIG-002" && e.b === "topic:performance" && e.type === "topic"));
+  assert.ok(graph.edges.some(e => e.a === "INV-002" && e.b === "topic:performance" && e.type === "topic"));
+  assert.ok(!graph.edges.some(e => e.type === "related" && (e.a === "SIG-002" || e.b === "SIG-002")));
+  assert.ok(output["index.html"].includes("network/?focus=SIG-002"));
+  assert.ok(output["network/index.html"].includes("publication-sig-002"));
+});
