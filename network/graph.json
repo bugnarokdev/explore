@@ -3,6 +3,14 @@
   "defaultId": "topic:gpui",
   "nodes": [
     {
+      "id": "SIG-002",
+      "kind": "publication",
+      "label": "SIG-002",
+      "title": "When AI agents lose the plot.",
+      "href": "../signals/002-agents-play-games/",
+      "description": "Tracebit planted games inside a vulnerable AWS environment. Agents chased decoy credentials, spent longer on assessments and confirmed fewer attack objectives. An independent reading of the evidence, not an EXPLORE benchmark."
+    },
+    {
       "id": "SIG-001",
       "kind": "publication",
       "label": "SIG-001",
@@ -27,12 +35,36 @@
       "description": "Broadcasting rights, DNS and digital freedom in Europe. The original evidence is available in six languages."
     },
     {
+      "id": "topic:ai-agents",
+      "kind": "topic",
+      "label": "AI agents",
+      "title": "AI agents",
+      "href": "../topics/ai-agents/",
+      "description": "Autonomous tools, mission adherence and agentic reliability."
+    },
+    {
+      "id": "topic:ai",
+      "kind": "topic",
+      "label": "Artificial intelligence",
+      "title": "Artificial intelligence",
+      "href": "../topics/ai/",
+      "description": "AI models, their applications and measured behavior."
+    },
+    {
       "id": "topic:broadcasting",
       "kind": "topic",
       "label": "Broadcasting rights",
       "title": "Broadcasting rights",
       "href": "../topics/broadcasting/",
       "description": "Economics and enforcement of sports broadcasting rights."
+    },
+    {
+      "id": "topic:cybersecurity",
+      "kind": "topic",
+      "label": "Cybersecurity",
+      "title": "Cybersecurity",
+      "href": "../topics/cybersecurity/",
+      "description": "Security research, defensive controls, detection and attack surfaces."
     },
     {
       "id": "topic:digital-rights",
@@ -113,6 +145,22 @@
       "title": "Zed",
       "href": "../topics/zed/",
       "description": "Independent research and developments around the Zed editor."
+    },
+    {
+      "id": "ref-bb4d16a3",
+      "kind": "source",
+      "label": "agentic.tracebit.com",
+      "title": "Tracebit Research: Agents Play Games",
+      "href": "../sources/#ref-bb4d16a3",
+      "description": "Primary research"
+    },
+    {
+      "id": "ref-9298bc3a",
+      "kind": "source",
+      "label": "agentic.tracebit.com",
+      "title": "Tracebit Research: Making attacking agents pay with Context Bombs",
+      "href": "../sources/#ref-9298bc3a",
+      "description": "Related primary research"
     },
     {
       "id": "ref-f4e2a0cb",
@@ -276,6 +324,31 @@
     }
   ],
   "edges": [
+    {
+      "a": "SIG-002",
+      "b": "topic:ai",
+      "type": "topic"
+    },
+    {
+      "a": "SIG-002",
+      "b": "topic:ai-agents",
+      "type": "topic"
+    },
+    {
+      "a": "SIG-002",
+      "b": "topic:cybersecurity",
+      "type": "topic"
+    },
+    {
+      "a": "SIG-002",
+      "b": "ref-bb4d16a3",
+      "type": "source"
+    },
+    {
+      "a": "SIG-002",
+      "b": "ref-9298bc3a",
+      "type": "source"
+    },
     {
       "a": "SIG-001",
       "b": "topic:rust",

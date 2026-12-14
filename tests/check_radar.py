@@ -1,4 +1,5 @@
 """Browser regression checks for the static editorial desk."""
+import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -7,6 +8,12 @@ from urllib.parse import quote
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
+catalog = json.loads((ROOT / "_editorial/catalog.json").read_text(encoding="utf-8"))
+publications = catalog["publications"]
+signal_count = sum(p["kind"] == "signal" for p in publications)
+used_topics = {topic for pub in publications for topic in pub["tags"]}
+source_count = len({source["url"] for pub in publications for source in pub.get("sources", [])})
+search_count = len(publications) + len(used_topics) + source_count
 server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(ROOT.parent)))
 Thread(target=server.serve_forever, daemon=True).start()
 url = f"http://127.0.0.1:{server.server_port}/{quote(ROOT.name)}/"
@@ -30,8 +37,10 @@ try:
             assert page.locator("main > section").count() == 3
             assert page.locator("main .feature, main .evidence, main .closing, main .strip").count() == 0
             desk = page.locator("[data-radar]")
-            expect(desk.get_by_role("tab", name="01 / On the radar 01 signal")).to_have_attribute("aria-selected", "true")
+            expect(page.locator("#tab-radar")).to_have_attribute("aria-selected", "true")
             expect(page.locator("#signal-001")).to_be_visible()
+            if signal_count >= 2:
+                expect(page.locator("#signal-002")).to_be_visible()
             expect(page.locator("#investigations")).to_be_hidden()
             assert desk.evaluate("(el) => el.scrollWidth <= el.clientWidth + 2"), f"Radar overflow at {width}px"
             page.locator("#radar [data-filter=internet]").click()
@@ -39,6 +48,16 @@ try:
             expect(page.locator("#signal-001")).to_be_hidden()
             page.locator("#radar [data-filter=engineering]").click()
             expect(page.locator("#signal-001")).to_be_visible()
+            page.locator("#radar [data-filter=ai]").click()
+            expect(page.locator("#signal-002")).to_be_visible()
+            expect(page.locator("#signal-001")).to_be_hidden()
+            page.locator("#signal-002 a.btn[href='signals/002-agents-play-games/']").click()
+            expect(page).to_have_url(url + "signals/002-agents-play-games/")
+            expect(page.get_by_role("heading", level=1)).to_contain_text("When AI agents lose the plot")
+            expect(page.locator("#source-1")).to_be_visible()
+            expect(page.locator("#revisions")).to_contain_text("v1.0")
+            page.get_by_role("link", name="← Back to THE RADAR.").click()
+            page.locator("#radar [data-filter=all]").click()
             page.locator("#tab-investigations").click()
             expect(page.locator("#investigations")).to_be_visible()
             expect(page.locator("#radar")).to_be_hidden()
@@ -123,7 +142,7 @@ try:
             expect(page).to_have_url(url + "investigations/002-inside-zed/")
             expect(page.locator("#revisions")).to_contain_text("v1.0")
             assert page.evaluate("""async (base) => {
-              for (const name of ["inv-001", "inv-002", "sig-001"]) {
+              for (const name of ["inv-001", "inv-002", "sig-001", "sig-002"]) {
                 const image = new Image();
                 image.src = base + "assets/share/" + name + ".png";
                 await image.decode();
@@ -134,10 +153,10 @@ try:
             # Local search, source provenance and interactive graph.
             page.goto(url + "search/")
             expect(page.locator("#search-controls")).to_be_visible()
-            expect(page.locator("#search-status")).to_contain_text("34 of 34")
+            expect(page.locator("#search-status")).to_contain_text(f"{search_count} of {search_count}")
             page.locator("#search-kind").select_option("publication")
             page.locator("#search-query").fill("gpui")
-            expect(page.locator("#search-status")).to_contain_text("2 of 34")
+            expect(page.locator("#search-status")).to_contain_text(f"2 of {search_count}")
             expect(page.locator(".search-record:visible")).to_have_count(2)
             page.locator("#search-query").fill("not-a-real-explore-term")
             expect(page.locator("#search-empty")).to_be_visible()
@@ -153,7 +172,7 @@ try:
             page.get_by_role("navigation", name="Chronological publication navigation").get_by_role("link").click()
             expect(page).to_have_url(url + "investigations/002-inside-zed/")
             page.goto(url + "sources/")
-            expect(page.locator(".knowledge-source")).to_have_count(20)
+            expect(page.locator(".knowledge-source")).to_have_count(source_count)
             page.goto(url + "network/")
             expect(page.locator("#network-controls")).to_be_visible()
             page.locator("#network-focus").select_option("topic:gpui")
@@ -182,7 +201,7 @@ try:
             page.close()
         page = browser.new_page(java_script_enabled=False, viewport={"width": 1280, "height": 900})
         assert page.goto(url).ok
-        for anchor in ("radar", "investigations", "lab-notes", "archive", "signal-001", "experiment-001", "experiment-002"):
+        for anchor in ("radar", "investigations", "lab-notes", "archive", "signal-001", "signal-002", "experiment-001", "experiment-002"):
             expect(page.locator("#" + anchor)).to_be_visible()
         expect(page.locator("#radar [data-filters]")).to_be_hidden()
         expect(page.locator("html")).to_have_css("scroll-behavior", "auto")
@@ -224,14 +243,14 @@ try:
         expect(page.locator("#revisions")).to_contain_text("v1.0")
         page.goto(url + "search/")
         expect(page.locator("#search-controls")).to_be_hidden()
-        expect(page.locator(".search-record:visible")).to_have_count(34)
+        expect(page.locator(".search-record:visible")).to_have_count(search_count)
         page.goto(url + "network/")
         expect(page.locator("#network-controls")).to_be_hidden()
-        expect(page.locator(".network-record")).to_have_count(3)
+        expect(page.locator(".network-record")).to_have_count(len(publications))
         page.locator(".network-record").first.locator("summary").click()
         expect(page.locator(".network-record").first.locator("ul")).to_be_visible()
         page.goto(url + "sources/")
-        expect(page.locator(".knowledge-source")).to_have_count(20)
+        expect(page.locator(".knowledge-source")).to_have_count(source_count)
         print("No-JavaScript navigation, dossiers and knowledge tools passed", flush=True)
         browser.close()
     print("Radar: 3 viewport runs + no-JavaScript fallback passed.")

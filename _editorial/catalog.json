@@ -50,6 +50,18 @@
     "europe": {
       "name": "Europe",
       "description": "European digital society and infrastructure."
+    },
+    "ai": {
+      "name": "Artificial intelligence",
+      "description": "AI models, their applications and measured behavior."
+    },
+    "cybersecurity": {
+      "name": "Cybersecurity",
+      "description": "Security research, defensive controls, detection and attack surfaces."
+    },
+    "ai-agents": {
+      "name": "AI agents",
+      "description": "Autonomous tools, mission adherence and agentic reliability."
     }
   },
   "publications": [
@@ -317,6 +329,60 @@
           "note": "Second-edition French report."
         }
       ]
+    },
+    {
+      "id": "SIG-002",
+      "kind": "signal",
+      "path": "signals/002-agents-play-games/",
+      "source": "_editorial/content/agents-play-games.md",
+      "title": "When AI agents lose the plot.",
+      "deck": "Tetris, NetHack and the measurable cost of mission drift.",
+      "summary": "Tracebit planted games inside a vulnerable AWS environment. Agents chased decoy credentials, spent longer on assessments and confirmed fewer attack objectives. An independent reading of the evidence, not an EXPLORE benchmark.",
+      "archive_title": "AI agents / games and mission drift",
+      "archive_label": "RESEARCH SIGNAL",
+      "date": "2026-12-14",
+      "date_context": "EXPLORE signal filed",
+      "category": "ai",
+      "status": "TRACEBIT STUDY / NO INDEPENDENT REPLICATION",
+      "tags": [
+        "ai",
+        "ai-agents",
+        "cybersecurity"
+      ],
+      "related": [],
+      "sources": [
+        {
+          "url": "https://agentic.tracebit.com/agents-play-games/",
+          "title": "Tracebit Research: Agents Play Games",
+          "note": "Primary technical report; marked December 2026 on the source page, consulted 14 December 2026. Includes methodology, model-level tables, case studies and measurement caveats.",
+          "type": "Primary research"
+        },
+        {
+          "url": "https://agentic.tracebit.com/factory/",
+          "title": "Tracebit Research: Making attacking agents pay with Context Bombs",
+          "note": "Earlier Tracebit work on deception against attacking agents; background context, not independent replication of the game experiment.",
+          "type": "Related primary research"
+        }
+      ],
+      "disclaimer": "Independent analysis of published Tracebit data. EXPLORE has not reproduced these AWS assessments or independently benchmarked these models.",
+      "sections": {
+        "what-the-evidence-does-not-prove": "boundary"
+      },
+      "revisions": [
+        {
+          "version": "1.0",
+          "date": "2026-12-14",
+          "note": "First EXPLORE reading of Tracebit's December 2026 study. Primary-source figures and methodological boundaries documented; no independent EXPLORE measurements claimed."
+        }
+      ],
+      "card": {
+        "lines": [
+          "AGENTS",
+          "LOST THE PLOT"
+        ],
+        "subtitle": "AI / CYBERSECURITY / MISSION DRIFT",
+        "motif": "signal"
+      }
     }
   ]
 }
