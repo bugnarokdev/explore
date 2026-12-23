@@ -50,6 +50,38 @@ test("escape raw HTML in Markdown", () => {
   assert.ok(html.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
   assert.ok(!html.includes("<script>alert(1)</script>"));
 });
+test("pipe tables preserve semantic headers, inline escaping and adjacent paragraphs", () => {
+  const fixture = [
+    "## Table fixture",
+    "",
+    "Text before table.",
+    "| Tool | Median | Note |",
+    "| --- | ---: | :---: |",
+    "| Blood [1](#source-1) | **52.05 ms** | <script>alert(1)</script> |",
+    "| Rust | 53.06 ms | `a\\|b` |",
+    "Text after table."
+  ].join("\n");
+  const result = editorialBuild({...inputs,[sourcePath]:inputs[sourcePath]+"\n\n"+fixture});
+  const publication = JSON.parse(inputs[catalogPath]).publications.find(p => p.source === sourcePath);
+  const html = result[publication.path + "index.html"];
+  assert.ok(html.includes('<div class="editorial-table" role="region" aria-label="Table fixture (table)" tabindex="0"><table>'));
+  assert.ok(html.includes('<thead><tr><th scope="col">Tool</th><th scope="col" class="align-right">Median</th><th scope="col" class="align-center">Note</th></tr></thead>'));
+  assert.ok(html.includes('<td>Blood <a href="#source-1">[1]</a></td><td class="align-right"><strong>52.05 ms</strong></td>'));
+  assert.ok(html.includes('<td class="align-center">&lt;script&gt;alert(1)&lt;/script&gt;</td>'));
+  assert.ok(html.includes('<td class="align-center"><code>a|b</code></td>'));
+  assert.ok(html.includes('<p>Text before table.</p>\n<div class="editorial-table"'));
+  assert.ok(html.includes('</tbody></table></div>\n<p>Text after table.</p>'));
+});
+test("pipe tables reject ambiguous columns and unsafe cell links", () => {
+  for (const [fixture, error] of [
+    ["| Tool | Median |\n| --- |\n| Blood | 52.05 |", /Invalid Markdown table header/],
+    ["| Tool | |\n| --- | --- |\n| Blood | 52.05 |", /Invalid Markdown table header/],
+    ["| Tool | Median |\n| --- | --- |\n| Blood | 52.05 | extra |", /Inconsistent Markdown table columns/],
+    ["| Tool | Median |\n| --- | --- |\n| [bad](javascript:alert) | 52.05 |", /Unsafe Markdown link/]
+  ]) {
+    assert.throws(() => editorialBuild({...inputs,[sourcePath]:inputs[sourcePath]+"\n\n"+fixture}), error);
+  }
+});
 test("a new Markdown signal is indexed automatically", () => {
   const catalog = JSON.parse(inputs[catalogPath]);
   const nextNumber = Math.max(0, ...catalog.publications
@@ -100,10 +132,11 @@ test("reject source metadata that is not backed by a dossier link", () => {
   }))), /Unlinked dossier source/);
 });
 
-test("both published signals have featured Radar presentations", () => {
+test("published signals retain their featured Radar presentations", () => {
   const page = editorialBuild(inputs)["index.html"];
   assert.ok(page.includes('<article id="signal-001" class="radar-lead"'));
   assert.ok(page.includes('<article id="signal-002" class="radar-lead radar-lead--games" data-category="ai">'));
+  assert.ok(page.includes('<article id="signal-003" class="radar-lead radar-lead--blood" data-category="engineering">'));
   assert.ok(page.includes("TETRIS / SINGLE KIMI K3 RUN"));
   assert.ok(page.includes("4,003"));
   assert.ok(page.includes("IMPOSSIBLE NETHACK / 139 ASSESSMENTS"));
@@ -144,8 +177,9 @@ test("featured Radar cards have two primary actions; relations stay in the dossi
   const home = built["index.html"];
   const first = home.match(/<article id="signal-001" class="radar-lead"[\s\S]*?<\/article>/)?.[0];
   const second = home.match(/<article id="signal-002" class="radar-lead radar-lead--games"[\s\S]*?<\/article>/)?.[0];
-  assert.ok(first && second);
-  for (const card of [first, second]) {
+  const third = home.match(/<article id="signal-003" class="radar-lead radar-lead--blood"[\s\S]*?<\/article>/)?.[0];
+  assert.ok(first && second && third);
+  for (const card of [first, second, third]) {
     const actions = card.match(/<div class="actions">([\s\S]*?)<\/div>/)?.[1];
     assert.ok(actions);
     assert.equal((actions.match(/class="btn/g) || []).length, 2);

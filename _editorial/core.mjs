@@ -66,15 +66,26 @@ export function editorialBuild(inputs) {
   }
   function markdown(text,p){
     const lines=text.replace(/\r\n/g,"\n").split("\n"),headings=[],ids=new Set(),html=[];
+    // A small pipe-table subset: outer pipes and consistent column counts are required.
+    const tableRow=line=>/^\|.*\|$/.test(line.trim())?line.trim().slice(1,-1).split(/(?<!\\)\|/).map(cell=>cell.trim().replaceAll("\\|","|")):null;
+    const tableStart=index=>{const row=tableRow(lines[index]||""),rule=tableRow(lines[index+1]||"");return row&&rule&&rule.every(cell=>/^:?-{3,}:?$/.test(cell))};
     let activeSection=false,i=0;
     while(i<lines.length){
       const line=lines[i].trim();if(!line){i++;continue}
       const h=line.match(/^(#{2,3}) (.+)$/);
       if(h){const id=slug(h[2]);if(!id||ids.has(id))fail("Duplicate or empty Markdown heading "+id);ids.add(id);headings.push({id,title:h[2],level:h[1].length});if(h[1]==="##"){if(activeSection)html.push("</section>");const cls=p.sections?.[id];if(cls&&!["boundary","related"].includes(cls))fail("Unknown section treatment "+cls);html.push(`<section${cls?` class="${cls}"`:""} aria-labelledby="${id}">`);if(cls==="boundary")html.push('<p class="eyebrow">Evidence boundary</p>');if(cls==="related")html.push('<p class="eyebrow">Related investigation</p>');activeSection=true}html.push(`<h${h[1].length} id="${id}">${inline(h[2])}</h${h[1].length}>`);i++;continue}
       if(line.startsWith("```")){const code=[];i++;while(i<lines.length&&!lines[i].startsWith("```"))code.push(lines[i++]);if(i===lines.length)fail("Unclosed code fence");i++;html.push("<pre><code>"+esc(code.join("\n"))+"</code></pre>");continue}
+      if(tableStart(i)){
+        const headers=tableRow(line),rule=tableRow(lines[i+1]),rows=[];
+        if(headers.some(cell=>!cell)||headers.length!==rule.length)fail("Invalid Markdown table header");
+        i+=2;while(i<lines.length){const cells=tableRow(lines[i]);if(!cells)break;if(cells.length!==headers.length)fail("Inconsistent Markdown table columns");rows.push(cells);i++}
+        const align=n=>rule[n].endsWith(":")?(rule[n].startsWith(":")?' class="align-center"':' class="align-right"'):"";
+        const label=esc((headings.at(-1)?.title||p.title)+" (table)");
+        html.push(`<div class="editorial-table" role="region" aria-label="${label}" tabindex="0"><table><thead><tr>${headers.map((cell,n)=>`<th scope="col"${align(n)}>${inline(cell)}</th>`).join("")}</tr></thead><tbody>${rows.map(cells=>`<tr>${cells.map((cell,n)=>`<td${align(n)}>${inline(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);continue
+      }
       if(/^(- |\d+\. )/.test(line)){const items=[];const ordered=/^\d+\. /.test(line),pat=ordered?/^\d+\. /:/^- /;while(i<lines.length&&pat.test(lines[i].trim()))items.push(lines[i++].trim().replace(pat,""));if(items.every(t=>/^\*\*\d{4}-\d{2}-\d{2}\*\* - /.test(t))){html.push('<ol class="timeline">'+items.map(t=>{const d=t.slice(2,12);if(!dateOK(d))fail("Invalid timeline date");return `<li><time datetime="${d}">${dateLabel(d,false)}</time><span>${inline(t.slice(17))}</span></li>`}).join("")+"</ol>")}else{const tag=ordered?"ol":"ul";html.push(`<${tag}>${items.map(t=>"<li>"+inline(t)+"</li>").join("")}</${tag}>`)}continue}
       if(/^#/.test(line))fail("Only Markdown H2/H3 headings supported");
-      const para=[line];i++;while(i<lines.length&&lines[i].trim()&&!/^(#{1,6} |```|- |\d+\. )/.test(lines[i].trim()))para.push(lines[i++].trim());html.push("<p>"+inline(para.join(" "))+"</p>")
+      const para=[line];i++;while(i<lines.length&&lines[i].trim()&&!/^(#{1,6} |```|- |\d+\. )/.test(lines[i].trim())&&!tableStart(i))para.push(lines[i++].trim());html.push("<p>"+inline(para.join(" "))+"</p>")
     }
     if(activeSection)html.push("</section>");
     for(const m of text.matchAll(/\]\(#source-(\d+)\)/g))if(Number(m[1])<1||Number(m[1])>p.sources.length)fail("Missing cited source "+m[1]);
