@@ -1,7 +1,15 @@
 {
   "version": 1,
-  "defaultId": "SIG-002",
+  "defaultId": "SIG-003",
   "nodes": [
+    {
+      "id": "SIG-003",
+      "kind": "publication",
+      "label": "SIG-003",
+      "title": "BLOOD: first contact.",
+      "href": "../signals/003-blood-first-bench/",
+      "description": "BLOOD brings ownership without lifetime annotations, typed effects and integrated verification. Our first shared-host run records mixed CPU results and a smaller compressed WASM module. A sourced first look, with dedicated-machine testing left for later."
+    },
     {
       "id": "SIG-002",
       "kind": "publication",
@@ -49,6 +57,14 @@
       "title": "Artificial intelligence",
       "href": "../topics/ai/",
       "description": "AI models, their applications and measured behavior."
+    },
+    {
+      "id": "topic:blood",
+      "kind": "topic",
+      "label": "BLOOD",
+      "title": "BLOOD",
+      "href": "../topics/blood/",
+      "description": "The Blood systems language, its tooling and independent observations."
     },
     {
       "id": "topic:broadcasting",
@@ -131,12 +147,28 @@
       "description": "Measurement, reproducibility and the limits of performance claims."
     },
     {
+      "id": "topic:programming-languages",
+      "kind": "topic",
+      "label": "Programming languages",
+      "title": "Programming languages",
+      "href": "../topics/programming-languages/",
+      "description": "Language design, compiler behavior and developer workflows."
+    },
+    {
       "id": "topic:rust",
       "kind": "topic",
       "label": "Rust",
       "title": "Rust",
       "href": "../topics/rust/",
       "description": "Systems engineering and native applications."
+    },
+    {
+      "id": "topic:webassembly",
+      "kind": "topic",
+      "label": "WebAssembly",
+      "title": "WebAssembly",
+      "href": "../topics/webassembly/",
+      "description": "Portable modules, runtime behavior and build-size measurements."
     },
     {
       "id": "topic:zed",
@@ -161,6 +193,22 @@
       "title": "Tracebit Research: Making attacking agents pay with Context Bombs",
       "href": "../sources/#ref-9298bc3a",
       "description": "Related primary research"
+    },
+    {
+      "id": "ref-342d0a2a",
+      "kind": "source",
+      "label": "blood-lang.org",
+      "title": "BLOOD: official website",
+      "href": "../sources/#ref-342d0a2a",
+      "description": "Official project website"
+    },
+    {
+      "id": "ref-828af30f",
+      "kind": "source",
+      "label": "bugnarokdev.github.io",
+      "title": "BugNaR0k: original BLOOD post on X (screenshot)",
+      "href": "../sources/#ref-828af30f",
+      "description": "Author-supplied launch record"
     },
     {
       "id": "ref-f4e2a0cb",
@@ -225,6 +273,118 @@
       "title": "Internet Border Office: Dutch documentary edition",
       "href": "../sources/#ref-270d03a3",
       "description": "Research edition"
+    },
+    {
+      "id": "ref-dfadeb87",
+      "kind": "source",
+      "label": "github.com",
+      "title": "BLOOD upstream benchmarks: public snapshot",
+      "href": "../sources/#ref-dfadeb87",
+      "description": "Author benchmark repository"
+    },
+    {
+      "id": "ref-5708f8db",
+      "kind": "source",
+      "label": "github.com",
+      "title": "BLOOD: security policy and known limitations",
+      "href": "../sources/#ref-5708f8db",
+      "description": "Project documentation"
+    },
+    {
+      "id": "ref-400ca395",
+      "kind": "source",
+      "label": "github.com",
+      "title": "BLOOD upstream WASM benchmark: scope and size results",
+      "href": "../sources/#ref-400ca395",
+      "description": "Project documentation"
+    },
+    {
+      "id": "ref-a690aa54",
+      "kind": "source",
+      "label": "github.com",
+      "title": "BLOOD guide: effects, errors and diagnostics",
+      "href": "../sources/#ref-a690aa54",
+      "description": "Project documentation"
+    },
+    {
+      "id": "ref-11d4c425",
+      "kind": "source",
+      "label": "github.com",
+      "title": "BLOOD guide: ownership and memory",
+      "href": "../sources/#ref-11d4c425",
+      "description": "Project documentation"
+    },
+    {
+      "id": "ref-a622d204",
+      "kind": "source",
+      "label": "github.com",
+      "title": "BLOOD verify: model exploration and verdicts",
+      "href": "../sources/#ref-a622d204",
+      "description": "Project documentation"
+    },
+    {
+      "id": "ref-3c22f009",
+      "kind": "source",
+      "label": "github.com",
+      "title": "BLOOD: language, tools and maturity",
+      "href": "../sources/#ref-3c22f009",
+      "description": "Project documentation"
+    },
+    {
+      "id": "ref-9fea8eb5",
+      "kind": "source",
+      "label": "github.com",
+      "title": "Independent Blood benchmark: first report",
+      "href": "../sources/#ref-9fea8eb5",
+      "description": "Independent benchmark archive (restricted access)"
+    },
+    {
+      "id": "ref-d6930810",
+      "kind": "source",
+      "label": "github.com",
+      "title": "Independent benchmark: recorded environment",
+      "href": "../sources/#ref-d6930810",
+      "description": "Independent benchmark archive (restricted access)"
+    },
+    {
+      "id": "ref-5e440df7",
+      "kind": "source",
+      "label": "github.com",
+      "title": "Independent benchmark: raw regex timings",
+      "href": "../sources/#ref-5e440df7",
+      "description": "Independent benchmark archive (restricted access)"
+    },
+    {
+      "id": "ref-d866a788",
+      "kind": "source",
+      "label": "github.com",
+      "title": "Independent benchmark: raw NDJSON timings",
+      "href": "../sources/#ref-d866a788",
+      "description": "Independent benchmark archive (restricted access)"
+    },
+    {
+      "id": "ref-e17c5885",
+      "kind": "source",
+      "label": "github.com",
+      "title": "Independent benchmark: replay script and current limitations",
+      "href": "../sources/#ref-e17c5885",
+      "description": "Independent benchmark archive (restricted access)"
+    },
+    {
+      "id": "ref-957589e2",
+      "kind": "source",
+      "label": "github.com",
+      "title": "Independent benchmark: Rust NDJSON implementation",
+      "href": "../sources/#ref-957589e2",
+      "description": "Independent benchmark archive (restricted access)"
+    },
+    {
+      "id": "ref-6cbb821f",
+      "kind": "source",
+      "label": "github.com",
+      "title": "Independent benchmark: environment, parity and WASM artifacts",
+      "href": "../sources/#ref-6cbb821f",
+      "description": "Independent benchmark archive (restricted access)"
     },
     {
       "id": "ref-1896eb28",
@@ -324,6 +484,121 @@
     }
   ],
   "edges": [
+    {
+      "a": "SIG-003",
+      "b": "topic:blood",
+      "type": "topic"
+    },
+    {
+      "a": "SIG-003",
+      "b": "topic:programming-languages",
+      "type": "topic"
+    },
+    {
+      "a": "SIG-003",
+      "b": "topic:rust",
+      "type": "topic"
+    },
+    {
+      "a": "SIG-003",
+      "b": "topic:performance",
+      "type": "topic"
+    },
+    {
+      "a": "SIG-003",
+      "b": "topic:webassembly",
+      "type": "topic"
+    },
+    {
+      "a": "SIG-003",
+      "b": "topic:native-ui",
+      "type": "topic"
+    },
+    {
+      "a": "SIG-003",
+      "b": "INV-002",
+      "type": "related"
+    },
+    {
+      "a": "SIG-003",
+      "b": "ref-3c22f009",
+      "type": "source"
+    },
+    {
+      "a": "SIG-003",
+      "b": "ref-11d4c425",
+      "type": "source"
+    },
+    {
+      "a": "SIG-003",
+      "b": "ref-a690aa54",
+      "type": "source"
+    },
+    {
+      "a": "SIG-003",
+      "b": "ref-a622d204",
+      "type": "source"
+    },
+    {
+      "a": "SIG-003",
+      "b": "ref-5708f8db",
+      "type": "source"
+    },
+    {
+      "a": "SIG-003",
+      "b": "ref-dfadeb87",
+      "type": "source"
+    },
+    {
+      "a": "SIG-003",
+      "b": "ref-9fea8eb5",
+      "type": "source"
+    },
+    {
+      "a": "SIG-003",
+      "b": "ref-5e440df7",
+      "type": "source"
+    },
+    {
+      "a": "SIG-003",
+      "b": "ref-d866a788",
+      "type": "source"
+    },
+    {
+      "a": "SIG-003",
+      "b": "ref-6cbb821f",
+      "type": "source"
+    },
+    {
+      "a": "SIG-003",
+      "b": "ref-e17c5885",
+      "type": "source"
+    },
+    {
+      "a": "SIG-003",
+      "b": "ref-400ca395",
+      "type": "source"
+    },
+    {
+      "a": "SIG-003",
+      "b": "ref-828af30f",
+      "type": "source"
+    },
+    {
+      "a": "SIG-003",
+      "b": "ref-957589e2",
+      "type": "source"
+    },
+    {
+      "a": "SIG-003",
+      "b": "ref-d6930810",
+      "type": "source"
+    },
+    {
+      "a": "SIG-003",
+      "b": "ref-342d0a2a",
+      "type": "source"
+    },
     {
       "a": "SIG-002",
       "b": "topic:ai",

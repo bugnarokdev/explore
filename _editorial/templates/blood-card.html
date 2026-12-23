@@ -1,0 +1,21 @@
+<article id="@@ID@@" class="radar-lead radar-lead--blood" data-category="@@CATEGORY@@">
+<div class="radar-lead-main">
+<div class="radar-meta"><span class="radar-code">@@CODE@@</span><time datetime="@@DATE@@">@@DATE_LONG@@</time></div>
+<h4>@@FEATURE_TITLE@@</h4>
+<p class="radar-deck">@@DECK@@</p>
+<p>@@SUMMARY@@</p>
+<div class="radar-status"><span class="signal" aria-hidden="true"></span>@@STATUS@@</div>
+<div class="actions"><a class="btn primary" href="@@PATH@@">Read the signal <span aria-hidden="true">↗</span></a><a class="btn" href="network/?focus=@@PUBLICATION_ID@@">Explore connections <span aria-hidden="true">↗</span></a></div>
+</div>
+<figure class="radar-stack radar-blood-board" aria-labelledby="blood-board-title">
+<figcaption id="blood-board-title">FIRST RUN / SHARED HARDWARE</figcaption>
+<p class="radar-blood-version">BLOOD 0.0.19 <span>23 DEC 2026</span></p>
+<dl class="radar-blood-results">
+<div><dt>REGEX / MEDIAN</dt><dd>52.05 <small>ms</small></dd><p>ripgrep 24.22 ms / Rust program 53.06 ms</p></div>
+<div><dt>NDJSON / MEDIAN</dt><dd>22.86 <small>ms</small></dd><p>C++ / simdjson 25.85 ms / Rust program 40.79 ms</p></div>
+<div><dt>COMBINED WASM MODULE</dt><dd>23.3% <small>smaller</small></dd><p>73,192 vs 95,421 bytes after gzip</p></div>
+</dl>
+<p class="radar-blood-footnote">Specific programs and inputs. CPU tests: 10 timings each. <a href="@@PATH@@#the-first-independent-run">Conditions and evidence ↗</a></p>
+</figure>
+<div class="radar-source-line"><span>PRIMARY SOURCES</span>@@PRIMARY_SOURCES@@<span class="editorial-tags compact">@@TAGS@@</span></div>
+</article>

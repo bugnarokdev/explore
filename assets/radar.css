@@ -82,3 +82,15 @@ html:not(.radar-enhanced){scroll-behavior:auto}
 .radar-game-impact small{display:block;color:var(--muted);font:.62rem/1.45 var(--mono)}
 .radar-game-board .radar-game-footnote{margin-top:0;font-size:.64rem;line-height:1.55}
 @media(max-width:390px){.radar-game-screen-center{min-height:94px}.radar-game-tetromino{grid-template-columns:repeat(3,16px);grid-template-rows:repeat(2,16px)}.radar-game-impact dl>div{padding:10px 8px}}
+/* BLOOD: a first measurement record, with its shared-host context attached. */
+.radar-blood-board{background:var(--paper)}
+.radar-blood-version{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:12px 0;font:650 .7rem/1.5 var(--mono);color:var(--orange)}
+.radar-blood-version span{color:var(--muted)}
+.radar-blood-results{margin:0}
+.radar-blood-results>div{border-top:1px solid var(--line);padding:14px 0}
+.radar-blood-results dt{font:650 .65rem/1.5 var(--mono);color:var(--muted);letter-spacing:.04em}
+.radar-blood-results dd{margin:4px 0;font:800 clamp(1.7rem,4vw,2.4rem)/1.1 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.04em;color:var(--fg)}
+.radar-blood-results dd small{font:650 .82rem/1.4 var(--mono);letter-spacing:0;color:var(--orange)}
+.radar-blood-results p{margin:6px 0 0;font:.69rem/1.55 var(--mono);color:var(--muted)}
+.radar-blood-footnote{margin:10px 0 0;font:.7rem/1.6 var(--mono);color:var(--muted)}
+.radar-blood-footnote a{color:var(--fg);text-underline-offset:.2em}

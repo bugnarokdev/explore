@@ -62,6 +62,18 @@
     "ai-agents": {
       "name": "AI agents",
       "description": "Autonomous tools, mission adherence and agentic reliability."
+    },
+    "blood": {
+      "name": "BLOOD",
+      "description": "The Blood systems language, its tooling and independent observations."
+    },
+    "programming-languages": {
+      "name": "Programming languages",
+      "description": "Language design, compiler behavior and developer workflows."
+    },
+    "webassembly": {
+      "name": "WebAssembly",
+      "description": "Portable modules, runtime behavior and build-size measurements."
     }
   },
   "publications": [
@@ -396,6 +408,164 @@
           "label": "Tracebit / Primary research"
         }
       ]
+    },
+    {
+      "id": "SIG-003",
+      "kind": "signal",
+      "path": "signals/003-blood-first-bench/",
+      "source": "_editorial/content/blood-first-bench.md",
+      "title": "BLOOD: first contact.",
+      "deck": "Ownership, typed effects and a first benchmark on shared hardware.",
+      "summary": "BLOOD brings ownership without lifetime annotations, typed effects and integrated verification. Our first shared-host run records mixed CPU results and a smaller compressed WASM module. A sourced first look, with dedicated-machine testing left for later.",
+      "archive_title": "BLOOD / first contact and shared-host measurements",
+      "archive_label": "LANGUAGE + FIRST BENCHMARK",
+      "date": "2026-12-23",
+      "date_context": "EXPLORE signal filed",
+      "category": "engineering",
+      "status": "EARLY PRE-ALPHA / FIRST NON-DEDICATED RUN",
+      "tags": [
+        "blood",
+        "programming-languages",
+        "rust",
+        "performance",
+        "webassembly",
+        "native-ui"
+      ],
+      "related": [
+        {
+          "id": "INV-002",
+          "reason": "Inside Zed provides a separate example of version-pinned, paired measurement. Its workloads and results do not validate the Blood measurements."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/anomalyco/blood/blob/012f0a3cb383b49ee7a649219b4d7cceeb27cfac/README.md",
+          "title": "BLOOD: language, tools and maturity",
+          "note": "Primary project README; current documentation snapshot, separate from the benchmarked 0.0.19 source tag. Checked 23 December 2026 at pinned commit 012f0a3c.",
+          "type": "Project documentation"
+        },
+        {
+          "url": "https://github.com/anomalyco/blood/blob/012f0a3cb383b49ee7a649219b4d7cceeb27cfac/docs/guide/ownership.md",
+          "title": "BLOOD guide: ownership and memory",
+          "note": "Ownership, views and lifetime constraints without explicit lifetime-parameter annotations. Checked 23 December 2026 at pinned commit 012f0a3c.",
+          "type": "Project documentation"
+        },
+        {
+          "url": "https://github.com/anomalyco/blood/blob/012f0a3cb383b49ee7a649219b4d7cceeb27cfac/docs/guide/effects.md",
+          "title": "BLOOD guide: effects, errors and diagnostics",
+          "note": "Required services, failure types and provided implementations. Checked 23 December 2026 at pinned commit 012f0a3c.",
+          "type": "Project documentation"
+        },
+        {
+          "url": "https://github.com/anomalyco/blood/blob/012f0a3cb383b49ee7a649219b4d7cceeb27cfac/pkg/verify/README.md",
+          "title": "BLOOD verify: model exploration and verdicts",
+          "note": "Proof scope, bounded exploration, sampling and failing cases. Checked 23 December 2026 at pinned commit 012f0a3c.",
+          "type": "Project documentation"
+        },
+        {
+          "url": "https://github.com/anomalyco/blood/blob/012f0a3cb383b49ee7a649219b4d7cceeb27cfac/.github/SECURITY.md",
+          "title": "BLOOD: security policy and known limitations",
+          "note": "Ownership implementation gaps, FFI boundary and unaudited components; no EXPLORE security audit. Checked 23 December 2026 at pinned commit 012f0a3c.",
+          "type": "Project documentation"
+        },
+        {
+          "url": "https://github.com/anomalyco/blood-benchmarks/blob/a093f1b164ce82a11b5e2d418816631dace3a19e/README.md",
+          "title": "BLOOD upstream benchmarks: public snapshot",
+          "note": "Author-run measurements, shared-cloud conditions, noise disclosures and reported losses. README describes mainly 0.0.17 receipts. Snapshot a093f1b1; checked 23 December 2026.",
+          "type": "Author benchmark repository"
+        },
+        {
+          "url": "https://github.com/bugnarokdev/blood-bench-indep/blob/a2f414e7966a263b0e7b6b6c3c5d7cc8931455f7/REPORT.md",
+          "title": "Independent Blood benchmark: first report",
+          "note": "Run dated 23 December 2026, compiler 0.0.19. Article corrects the simdjson ratio and Rust JSON input-path description using raw results and source code. Private repository at review on 23 December 2026; authorized GitHub access required. Snapshot a2f414e7.",
+          "type": "Independent benchmark archive (restricted access)"
+        },
+        {
+          "url": "https://github.com/bugnarokdev/blood-bench-indep/blob/a2f414e7966a263b0e7b6b6c3c5d7cc8931455f7/results/hf_A.json",
+          "title": "Independent benchmark: raw regex timings",
+          "note": "Ten successful timings per candidate; medians, means and standard deviations reproduced in the article. Private repository at review on 23 December 2026; authorized GitHub access required. Snapshot a2f414e7.",
+          "type": "Independent benchmark archive (restricted access)"
+        },
+        {
+          "url": "https://github.com/bugnarokdev/blood-bench-indep/blob/a2f414e7966a263b0e7b6b6c3c5d7cc8931455f7/results/hf_B.json",
+          "title": "Independent benchmark: raw NDJSON timings",
+          "note": "Ten successful timings per candidate; ratios recalculated from raw medians. Private repository at review on 23 December 2026; authorized GitHub access required. Snapshot a2f414e7.",
+          "type": "Independent benchmark archive (restricted access)"
+        },
+        {
+          "url": "https://github.com/bugnarokdev/blood-bench-indep/tree/a2f414e7966a263b0e7b6b6c3c5d7cc8931455f7/results",
+          "title": "Independent benchmark: environment, parity and WASM artifacts",
+          "note": "Includes parity.txt, wasm_sizes.txt, report-node.md, report-bun.md and the three ownership rejection logs. Archived evidence, not an end-to-end rerun by this article. Private repository at review on 23 December 2026; authorized GitHub access required. Snapshot a2f414e7.",
+          "type": "Independent benchmark archive (restricted access)"
+        },
+        {
+          "url": "https://github.com/bugnarokdev/blood-bench-indep/blob/a2f414e7966a263b0e7b6b6c3c5d7cc8931455f7/run_bench.sh",
+          "title": "Independent benchmark: replay script and current limitations",
+          "note": "Reviewed for warmups, commands and error handling; the current revision is not certified to regenerate every saved artifact. Private repository at review on 23 December 2026; authorized GitHub access required. Snapshot a2f414e7.",
+          "type": "Independent benchmark archive (restricted access)"
+        },
+        {
+          "url": "https://github.com/anomalyco/blood/blob/012f0a3cb383b49ee7a649219b4d7cceeb27cfac/bench/wasm/README.md",
+          "title": "BLOOD upstream WASM benchmark: scope and size results",
+          "note": "Speed figures pending a rerun; separate Blood 0.0.18 size record and asymmetric regex_teddy caveat. Checked 23 December 2026 at pinned commit 012f0a3c.",
+          "type": "Project documentation"
+        },
+        {
+          "url": "https://bugnarokdev.github.io/explore/assets/evidence/blood-launch-x.webp",
+          "title": "BugNaR0k: original BLOOD post on X (screenshot)",
+          "note": "Original screenshot supplied by the author, captured 23 December 2026. Preserved unchanged; no post permalink was supplied. Launch context, not independent performance evidence.",
+          "type": "Author-supplied launch record"
+        },
+        {
+          "url": "https://github.com/bugnarokdev/blood-bench-indep/blob/a2f414e7966a263b0e7b6b6c3c5d7cc8931455f7/src/rust-json/src/main.rs",
+          "title": "Independent benchmark: Rust NDJSON implementation",
+          "note": "Source uses BufReader and line splitting, correcting the report wording about mmap. Private repository at review on 23 December 2026; authorized GitHub access required. Snapshot a2f414e7.",
+          "type": "Independent benchmark archive (restricted access)"
+        },
+        {
+          "url": "https://github.com/bugnarokdev/blood-bench-indep/blob/a2f414e7966a263b0e7b6b6c3c5d7cc8931455f7/results/env.txt",
+          "title": "Independent benchmark: recorded environment",
+          "note": "Environment record dated 23 December 2026, 04:59 UTC; compiler and tool versions. The cgroup memory allowance is documented in the report, not this file. Private repository at review on 23 December 2026; authorized GitHub access required. Snapshot a2f414e7.",
+          "type": "Independent benchmark archive (restricted access)"
+        },
+        {
+          "url": "https://blood-lang.org/",
+          "title": "BLOOD: official website",
+          "note": "Checked 23 December 2026. Launch claims remain author-reported; the full-results link leads to the public upstream benchmark repository.",
+          "type": "Official project website"
+        }
+      ],
+      "disclaimer": "Independent coverage by BugNaR0k. No affiliation with Anomaly. Analysis of archived first-run evidence; no new benchmark campaign or security audit performed for this edition.",
+      "sections": {
+        "verification-needs-a-precise-scope": "boundary",
+        "what-this-archive-does-not-settle": "boundary"
+      },
+      "feature_template": "_editorial/templates/blood-card.html",
+      "feature_sources": [
+        {
+          "number": 1,
+          "label": "Language source"
+        },
+        {
+          "number": 6,
+          "label": "Upstream benchmarks"
+        }
+      ],
+      "revisions": [
+        {
+          "version": "1.0",
+          "date": "2026-12-23",
+          "note": "First edition from the author-supplied launch post and archived Blood 0.0.19 non-dedicated run. Raw-result corrections, restricted evidence access and replay limitations are explicit. Dedicated testing remains a future follow-up."
+        }
+      ],
+      "card": {
+        "lines": [
+          "BLOOD",
+          "FIRST CONTACT"
+        ],
+        "subtitle": "LANGUAGE / FIRST BENCH / SHARED HOST",
+        "motif": "engine"
+      }
     }
   ]
 }

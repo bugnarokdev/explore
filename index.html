@@ -45,14 +45,36 @@
 <div class="section-head"><div><p class="eyebrow"><span class="signal" aria-hidden="true"></span>Signal desk / Independent observation</p><h2 id="radar-title">THE RADAR<span class="accent">.</span></h2></div><p class="side">Follow the signals. Explore the substance. No manufactured trends.</p></div>
 <div class="radar-console" data-radar>
 <nav class="radar-tabs" aria-label="Explore the editorial desk">
-<a id="tab-radar" href="#radar" data-tab><span>01 / On the radar</span><small>02 signals</small></a>
+<a id="tab-radar" href="#radar" data-tab><span>01 / On the radar</span><small>03 signals</small></a>
 <a id="tab-investigations" href="#investigations" data-tab><span>02 / Investigations</span><small>02 dossiers</small></a>
 <a id="tab-lab-notes" href="#lab-notes" data-tab><span>03 / Lab notes</span><small>Open questions</small></a>
 <a id="tab-archive" href="#archive" data-tab><span>04 / Archive</span><small>2026</small></a>
 </nav>
 <section id="radar" class="radar-panel" data-panel aria-labelledby="radar-panel-title">
 <h3 id="radar-panel-title" class="radar-panel-title">On the radar</h3>
-<div class="radar-filters" data-filters hidden role="group" aria-label="Filter signals"><button type="button" data-filter="all" aria-pressed="true">All <span>02</span></button><button type="button" data-filter="engineering" aria-pressed="false">Engineering <span>01</span></button><button type="button" data-filter="internet" aria-pressed="false">Internet &amp; society <span>00</span></button><button type="button" data-filter="ai" aria-pressed="false">AI <span>01</span></button></div>
+<div class="radar-filters" data-filters hidden role="group" aria-label="Filter signals"><button type="button" data-filter="all" aria-pressed="true">All <span>03</span></button><button type="button" data-filter="engineering" aria-pressed="false">Engineering <span>02</span></button><button type="button" data-filter="internet" aria-pressed="false">Internet &amp; society <span>00</span></button><button type="button" data-filter="ai" aria-pressed="false">AI <span>01</span></button></div>
+<article id="signal-003" class="radar-lead radar-lead--blood" data-category="engineering">
+<div class="radar-lead-main">
+<div class="radar-meta"><span class="radar-code">SIG-003 / ENGINEERING</span><time datetime="2026-12-23">23 DEC 2026</time></div>
+<h4>BLOOD: first contact<span class="accent">.</span></h4>
+<p class="radar-deck">Ownership, typed effects and a first benchmark on shared hardware.</p>
+<p>BLOOD brings ownership without lifetime annotations, typed effects and integrated verification. Our first shared-host run records mixed CPU results and a smaller compressed WASM module. A sourced first look, with dedicated-machine testing left for later.</p>
+<div class="radar-status"><span class="signal" aria-hidden="true"></span>EARLY PRE-ALPHA / FIRST NON-DEDICATED RUN</div>
+<div class="actions"><a class="btn primary" href="signals/003-blood-first-bench/">Read the signal <span aria-hidden="true">↗</span></a><a class="btn" href="network/?focus=SIG-003">Explore connections <span aria-hidden="true">↗</span></a></div>
+</div>
+<figure class="radar-stack radar-blood-board" aria-labelledby="blood-board-title">
+<figcaption id="blood-board-title">FIRST RUN / SHARED HARDWARE</figcaption>
+<p class="radar-blood-version">BLOOD 0.0.19 <span>23 DEC 2026</span></p>
+<dl class="radar-blood-results">
+<div><dt>REGEX / MEDIAN</dt><dd>52.05 <small>ms</small></dd><p>ripgrep 24.22 ms / Rust program 53.06 ms</p></div>
+<div><dt>NDJSON / MEDIAN</dt><dd>22.86 <small>ms</small></dd><p>C++ / simdjson 25.85 ms / Rust program 40.79 ms</p></div>
+<div><dt>COMBINED WASM MODULE</dt><dd>23.3% <small>smaller</small></dd><p>73,192 vs 95,421 bytes after gzip</p></div>
+</dl>
+<p class="radar-blood-footnote">Specific programs and inputs. CPU tests: 10 timings each. <a href="signals/003-blood-first-bench/#the-first-independent-run">Conditions and evidence ↗</a></p>
+</figure>
+<div class="radar-source-line"><span>PRIMARY SOURCES</span><a href="https://github.com/anomalyco/blood/blob/012f0a3cb383b49ee7a649219b4d7cceeb27cfac/README.md">Language source ↗</a><a href="https://github.com/anomalyco/blood-benchmarks/blob/a093f1b164ce82a11b5e2d418816631dace3a19e/README.md">Upstream benchmarks ↗</a><span class="editorial-tags compact"><a href="topics/blood/" rel="tag">BLOOD</a> <a href="topics/programming-languages/" rel="tag">Programming languages</a> <a href="topics/rust/" rel="tag">Rust</a> <a href="topics/performance/" rel="tag">Performance</a> <a href="topics/webassembly/" rel="tag">WebAssembly</a> <a href="topics/native-ui/" rel="tag">Native UI</a></span></div>
+</article>
+
 <article id="signal-002" class="radar-lead radar-lead--games" data-category="ai">
 <div class="radar-lead-main">
 <div class="radar-meta"><span class="radar-code">SIG-002 / AI</span><time datetime="2026-12-14">14 DEC 2026</time></div>
@@ -119,7 +141,7 @@
 </section>
 <section id="archive" class="radar-panel" data-panel aria-labelledby="archive-panel-title">
 <h3 id="archive-panel-title" class="radar-panel-title">Archive</h3>
-<nav class="radar-subnav" aria-label="Archive years"><a href="#archive-2026">2026 ↓</a></nav><ol id="archive-2026" class="radar-timeline"><li><time datetime="2026-12-14">14 DEC</time><div><span class="radar-code">SIG-002 / RESEARCH SIGNAL</span><a href="signals/002-agents-play-games/">AI agents / games and mission drift ↗</a></div></li><li><time datetime="2026-12-13">13 DEC</time><div><span class="radar-code">SIG-001 / SIGNAL</span><a href="signals/001-discord-phoenix/">Discord Phoenix / Rust + GPUI ↗</a></div></li><li><time datetime="2026-12-12">12 DEC</time><div><span class="radar-code">INV-002 / SECOND EDITION</span><a href="investigations/002-inside-zed/">Inside Zed / paired measurements ↗</a></div></li><li><time datetime="2026-12-10">10 DEC</time><div><span class="radar-code">INV-001 / DOCUMENTARY EDITION</span><a href="investigations/001-internet-border-office/">Internet Border Office ↗</a></div></li></ol>
+<nav class="radar-subnav" aria-label="Archive years"><a href="#archive-2026">2026 ↓</a></nav><ol id="archive-2026" class="radar-timeline"><li><time datetime="2026-12-23">23 DEC</time><div><span class="radar-code">SIG-003 / LANGUAGE + FIRST BENCHMARK</span><a href="signals/003-blood-first-bench/">BLOOD / first contact and shared-host measurements ↗</a></div></li><li><time datetime="2026-12-14">14 DEC</time><div><span class="radar-code">SIG-002 / RESEARCH SIGNAL</span><a href="signals/002-agents-play-games/">AI agents / games and mission drift ↗</a></div></li><li><time datetime="2026-12-13">13 DEC</time><div><span class="radar-code">SIG-001 / SIGNAL</span><a href="signals/001-discord-phoenix/">Discord Phoenix / Rust + GPUI ↗</a></div></li><li><time datetime="2026-12-12">12 DEC</time><div><span class="radar-code">INV-002 / SECOND EDITION</span><a href="investigations/002-inside-zed/">Inside Zed / paired measurements ↗</a></div></li><li><time datetime="2026-12-10">10 DEC</time><div><span class="radar-code">INV-001 / DOCUMENTARY EDITION</span><a href="investigations/001-internet-border-office/">Internet Border Office ↗</a></div></li></ol>
 </section>
 <div class="radar-footer"><span>INDEPENDENT SIGNALS / NOT A LIVE NEWS FEED</span><span>Sources first. Curiosity second to none. · <a href="feed.xml">RSS</a></span></div>
 </div>
